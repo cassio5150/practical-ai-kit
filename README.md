@@ -1,10 +1,17 @@
 # Practical AI for Small Business · IA Prática · IA Práctica
 
-A free, trilingual (English, Spanish, Portuguese) AI literacy kit for owners and teams at small businesses with 5 to 50 people: five short modules, each with a hands-on exercise, plus a 12-item AI safe-use checklist.
+A free, trilingual (English, Spanish, Portuguese) learning track on AI for small businesses and the people who work in them, in two levels:
+
+| Level | Name | For | Format | Open |
+|---|---|---|---|---|
+| 1 | Practical AI (IA Prática) | Owners and teams at businesses with 5 to 50 people | 5 short modules + safe-use checklist | [`kit/index.html`](kit/index.html) |
+| 2 | Build with AI (Construa com IA) | People who don't code and want to build a simple app | 6 sessions, one guide project from idea to a live app | [`construa-com-ia/index.html`](construa-com-ia/index.html) |
 
 **Status:** prototype under review. PDF guides and videos will follow.
 
-## What's inside
+## Level 1: Practical AI
+
+Five short modules, each with a hands-on exercise, plus a 12-item AI safe-use checklist.
 
 | Module | Topic | DOL AI Literacy Framework area | Exercise |
 |---|---|---|---|
@@ -16,10 +23,25 @@ A free, trilingual (English, Spanish, Portuguese) AI literacy kit for owners and
 
 The [safe-use checklist](checklist/) follows the four functions of the NIST AI Risk Management Framework: govern, map, measure and manage.
 
+## Level 2: Build with AI
+
+Six sessions of about 90 minutes. In every session, learners follow the build of the same real app, a quote calculator for Brilho Clean, a fictional cleaning business in Orlando, and leave with a concrete deliverable.
+
+| Session | Topic | You leave with |
+|---|---|---|
+| 1 | From idea to problem | A one-sentence problem and the scope of version 1 |
+| 2 | Design before you build | A screen sketch and an approved price table |
+| 3 | Build with AI | A first working version, saved in copies |
+| 4 | Test and fix | A test table with every case passing |
+| 5 | Security, data and costs | A reviewed app with a clear data-use line |
+| 6 | Go live and listen to users | The app live on GitHub Pages and notes from three user tests |
+
+Each session has key ideas, step-by-step instructions, ready-to-copy requests for any AI that writes code (such as Claude or ChatGPT), common mistakes and an interactive exercise. The finished guide app is in [`construa-com-ia/exemplo/`](construa-com-ia/exemplo/index.html): a single HTML file with no external libraries, no data storage and no API keys, built with AI from the same requests the course teaches. Its prices were checked against six hand-calculated test cases.
+
 ## How to use it
 
-- **Online:** open [`kit/index.html`](kit/index.html) in any browser. It is a single file with no installation and no tracking; the language switch is at the top.
-- **In a class:** each module takes 15 to 20 minutes. The full kit fits a 60 to 90 minute workshop.
+- **Online:** open [`kit/index.html`](kit/index.html) or [`construa-com-ia/index.html`](construa-com-ia/index.html) in any browser. Each is a single file with no installation and no tracking; the language switch is at the top.
+- **In a class:** each level 1 module takes 15 to 20 minutes, and the full kit fits a 60 to 90 minute workshop. Level 2 runs as a series of six sessions of about 90 minutes.
 - **On paper:** print the checklist in the language your team uses.
 
 ## Built on
@@ -27,17 +49,19 @@ The [safe-use checklist](checklist/) follows the four functions of the NIST AI R
 - U.S. Department of Labor, [AI Literacy Framework](https://www.dol.gov/agencies/eta/advisories/ten-07-25) (Training and Employment Notice 07-25, February 13, 2026): the five modules follow its five foundational content areas, with hands-on practice in each, as its delivery principles recommend.
 - NIST, [AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework): the checklist follows its four functions.
 
-All businesses and people in the exercises are fictional. Nothing in this kit is for sale.
+- GitHub Docs, [Quickstart for GitHub Pages](https://docs.github.com/en/pages/quickstart): the publishing steps in level 2, session 6.
+
+All businesses, people and phone numbers in the exercises and examples are fictional. Nothing in this track is for sale.
 
 ---
 
 ### Português
 
-Kit gratuito de alfabetização em IA, em português, inglês e espanhol, para donos e equipes de pequenas empresas: cinco módulos curtos com exercício prático e um checklist de uso seguro com 12 itens. Abra `kit/index.html` no navegador e troque o idioma no topo da página.
+Trilha gratuita de IA em português, inglês e espanhol, em dois níveis. Nível 1, IA Prática (`kit/index.html`): cinco módulos curtos com exercício prático e um checklist de uso seguro, para donos e equipes de pequenas empresas. Nível 2, Construa com IA (`construa-com-ia/index.html`): seis encontros em que quem não programa sai com um app simples, testado e publicado, acompanhando a construção de um app real de orçamento.
 
 ### Español
 
-Kit gratuito de alfabetización en IA, en español, inglés y portugués, para dueños y equipos de pequeñas empresas: cinco módulos cortos con ejercicio práctico y una lista de uso seguro con 12 puntos. Abre `kit/index.html` en el navegador y cambia el idioma en la parte superior.
+Ruta gratuita de IA en español, inglés y portugués, en dos niveles. Nivel 1, IA Práctica (`kit/index.html`): cinco módulos cortos con ejercicio práctico y una lista de uso seguro, para dueños y equipos de pequeñas empresas. Nivel 2, Construye con IA (`construa-com-ia/index.html`): seis sesiones en las que quien no programa termina con una app sencilla, probada y publicada, siguiendo la construcción de una app real de presupuestos.
 
 ---
 
