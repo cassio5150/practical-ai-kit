@@ -6,22 +6,24 @@ Start at [`index.html`](index.html), the home page of the track.
 
 | Level | Name | For | Format | Open |
 |---|---|---|---|---|
-| 1 | Practical AI | Owners and teams at businesses with 5 to 50 people | 5 short modules + safe-use checklist | [`kit/index.html`](kit/index.html) |
+| 1 | Practical AI | Owners and teams at businesses with 5 to 50 people | 5 modules of 9 stops each + safe-use checklist | [`kit/index.html`](kit/index.html) |
 | 2 | Build with AI | People who don't code and want to build a simple app | 6 sessions, one guide project from idea to a live app | [`build-with-ai/index.html`](build-with-ai/index.html) |
 
 **Status:** prototype under review. PDF guides and videos will follow.
 
 ## Level 1: Practical AI
 
-Five short modules, each with a hands-on exercise, plus a 12-item AI safe-use checklist.
+Five modules, each a path of nine stops: a warm-up question, short lessons with checks, a comparison table, hands-on experiments to run in a real AI tool, a real-life situation, a six-question quiz and a wrap-up with a glossary and team discussion questions. Plus a 12-item AI safe-use checklist.
 
-| Module | Topic | DOL AI Literacy Framework area | Exercise |
+The course text lives in `kit/content/` (`en.js`, `es.js`, `pt.js`), one file per language with the same structure.
+
+| Module | Topic | DOL AI Literacy Framework area | Hands-on practice |
 |---|---|---|---|
-| 1 | Understand AI | Understanding AI Principles | True or false about how AI works |
-| 2 | Find uses in your business | Exploring AI Uses | Good first use, or leave it to a person? |
-| 3 | Ask the right way | Directing AI Effectively | Pick the better request, plus a template to copy |
-| 4 | Check the answers | Evaluating AI Outputs | Find the made-up sentences in a bakery's AI reply |
-| 5 | Use AI responsibly | Using AI Responsibly | What can and can't go into an AI tool |
+| 1 | Understand AI | Understanding AI Principles | Three experiments showing what an assistant does well and where it fails |
+| 2 | Find uses in your business | Exploring AI Uses | Score your own weekly tasks and time one of them |
+| 3 | Ask the right way | Directing AI Effectively | Vague vs. clear requests, plus five templates to keep |
+| 4 | Check the answers | Evaluating AI Outputs | Review a draft against a business's rules; verify a source, a summary and a sum |
+| 5 | Use AI responsibly | Using AI Responsibly | Remove private details from a note and draft a one-page AI policy |
 
 The [safe-use checklist](checklist/) follows the four functions of the NIST AI Risk Management Framework: govern, map, measure and manage.
 
@@ -43,7 +45,7 @@ Each session has key ideas, step-by-step instructions, ready-to-copy requests fo
 ## How to use it
 
 - **Online:** open [`kit/index.html`](kit/index.html) or [`build-with-ai/index.html`](build-with-ai/index.html) in any browser. Each is a single file with no installation and no tracking; the language switch is at the top.
-- **In a class:** each level 1 module takes 15 to 20 minutes, and the full kit fits a 60 to 90 minute workshop. Level 2 runs as a series of six sessions of about 90 minutes.
+- **In a class:** each level 1 module works as one workshop session, with the hands-on experiments done together. Level 2 runs as a series of six sessions of about 90 minutes.
 - **On paper:** print the checklist in the language your team uses.
 
 ## Built on
@@ -59,11 +61,11 @@ All businesses, people and phone numbers in the exercises and examples are ficti
 
 ### Português
 
-Trilha gratuita de IA em português, inglês e espanhol, em dois níveis. Nível 1, IA Prática (`kit/index.html`): cinco módulos curtos com exercício prático e um checklist de uso seguro, para donos e equipes de pequenas empresas. Nível 2, Construa com IA (`build-with-ai/index.html`): seis encontros em que quem não programa sai com um app simples, testado e publicado, acompanhando a construção de um app real de orçamento.
+Trilha gratuita de IA em português, inglês e espanhol, em dois níveis. Nível 1, IA Prática (`kit/index.html`): cinco módulos de nove paradas, com lições, experiências práticas e quiz, e um checklist de uso seguro, para donos e equipes de pequenas empresas. Nível 2, Construa com IA (`build-with-ai/index.html`): seis encontros em que quem não programa sai com um app simples, testado e publicado, acompanhando a construção de um app real de orçamento.
 
 ### Español
 
-Ruta gratuita de IA en español, inglés y portugués, en dos niveles. Nivel 1, IA Práctica (`kit/index.html`): cinco módulos cortos con ejercicio práctico y una lista de uso seguro, para dueños y equipos de pequeñas empresas. Nivel 2, Construye con IA (`build-with-ai/index.html`): seis sesiones en las que quien no programa termina con una app sencilla, probada y publicada, siguiendo la construcción de una app real de presupuestos.
+Ruta gratuita de IA en español, inglés y portugués, en dos niveles. Nivel 1, IA Práctica (`kit/index.html`): cinco módulos de nueve paradas, con lecciones, experimentos prácticos y cuestionario, y una lista de uso seguro, para dueños y equipos de pequeñas empresas. Nivel 2, Construye con IA (`build-with-ai/index.html`): seis sesiones en las que quien no programa termina con una app sencilla, probada y publicada, siguiendo la construcción de una app real de presupuestos.
 
 ---
 

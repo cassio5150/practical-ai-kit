@@ -9,80 +9,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, calm and practical, for owners without tech staff
-   IDEA a printed field kit: five pocket booklets and a laminated counter checklist
-   PICTURE the five booklets laid in a row, the open one in safety yellow
-   COLOUR white ground, black ink, concrete planes, safety yellow on the open booklet only
+   IDEA a printed field kit: five booklets, each opened as a path of nine stops, and a counter checklist
+   PICTURE home: the five booklets in a row with progress; module: a numbered rail of stops beside the open page
+   COLOUR white ground, black ink, concrete planes, safety yellow on the current booklet or stop only
    TYPE Hanken Grotesk 500 display + Hanken Grotesk text
-   LAYOUT title and lead across the top, booklets full width beneath; phone: booklets scroll sideways */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55554f,#b4b4ad);--plane:light-dark(#d8d8d4,#2d2d2b);--line:light-dark(#c9c9c4,#3a3a37);--yel:#ffe600;--ok:light-dark(#1d6b35,#7fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+   LAYOUT home: title and lead on top, booklets beneath; module: rail left, page right; phone: progress bar on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55554f,#b4b4ad);--plane:light-dark(#d8d8d4,#2d2d2b);--tint:light-dark(#ecece9,#262624);--line:light-dark(#c9c9c4,#3a3a37);--yel:#ffe600;--ok:light-dark(#1d6b35,#7fd39a);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
 a{color:inherit}
-button{font:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer;color:var(--ink)}
 button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;padding-bottom:0}
-.brand{font-weight:700;font-size:15px}
+[hidden]{display:none!important}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:15px;text-decoration:none}
+.brand span{font-weight:400;color:var(--soft)}
 .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:none;color:var(--ink);min-width:48px;min-height:44px;padding:0 14px;font-weight:500}
+.lang button{border:0;background:none;min-width:48px;min-height:40px;font-weight:500}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 h1{font-weight:500;font-size:clamp(34px,5.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:16ch}
-h2{font-weight:500;font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:700}
+h2{font-weight:500;font-size:clamp(26px,3.6vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 4px;font-weight:700}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
 .lead{font-size:17px;max-width:60ch;margin:0 0 18px}
 .note{font-size:13px;color:var(--soft);margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;background:none;color:var(--ink)}
 .btn.main{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:34px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.35;cursor:default}
 .shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding-top:28px}
-.book{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:18px;background:var(--plane);border-radius:4px 10px 10px 4px;text-decoration:none;color:var(--ink);box-shadow:inset 6px 0 0 color-mix(in srgb,var(--ink) 14%,transparent);transition:transform .2s}
+.book{display:flex;flex-direction:column;gap:12px;min-height:300px;padding:18px;background:var(--plane);border-radius:4px 10px 10px 4px;text-decoration:none;color:var(--ink);box-shadow:inset 6px 0 0 color-mix(in srgb,var(--ink) 14%,transparent);transition:transform .2s}
 .book:hover{transform:translateY(-4px)}
-.book svg{width:56px;height:56px}
+.book svg{width:48px;height:48px}
+.book .num{font-size:13px;font-weight:700}
 .book .nm{font-size:20px;line-height:1.15;font-weight:700}
-.book .dur{font-size:13px;color:var(--soft);margin-top:6px}
+.book p{margin:0;font-size:15px}
+.book .pg{margin-top:auto;font-size:13px}
+.book .mini{height:6px;border-radius:999px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden;margin-bottom:6px}
+.book .mini div{height:100%;background:currentColor}
 .book.on{background:var(--yel);color:#111}
-.book.on .dur{color:#3d3d00}
-.mods{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.8fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
-.row p{margin:0;color:var(--soft)}
-.row ul{margin:0;padding-left:18px}
-.row h3 a{text-decoration-thickness:1px;text-underline-offset:4px}
-.dol{font-size:13px;color:var(--soft)}
-.dol b{display:block;color:var(--ink);font-weight:500;font-size:15px}
-.plane{background:var(--plane)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px}
-.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:500}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
-.meta{font-size:13px;color:var(--soft);margin:0 0 12px}
-.rules{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
-.rules li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
-.rules i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;font-weight:700}
-.extra{margin-top:24px;border-top:1.5px solid var(--ink);padding-top:14px}
-.extra ul{margin:0;padding-left:18px}
-.extra pre{background:var(--bg);border-radius:10px;padding:14px;margin:0 0 10px;white-space:pre-wrap;font:15px/1.55 "Hanken Grotesk",system-ui,sans-serif}
-.ex{background:var(--bg);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.policy{border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
-.policy b{display:block;font-size:13px;color:var(--soft);font-weight:500;margin-bottom:2px}
-.ask{align-self:flex-end;max-width:85%;background:var(--plane);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:15px}
-.opts{display:flex;flex-direction:column;gap:8px}
-.opt{text-align:left;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:10px 12px;font-size:15px;min-height:44px}
-.opt[aria-pressed=true],.seg button[aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--yel) 40%,transparent)}
-.good{border-color:var(--ok)!important}
-.bad{border-color:var(--bad)!important}
-.why{display:block;font-size:13px;margin-top:4px}
-.why.g{color:var(--ok)}.why.b{color:var(--bad)}
-.it{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
-.it p{margin:0 0 8px;font-size:15px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:15px}
-.result{font-weight:700;min-height:1.5em;margin:0}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.plane{background:var(--tint)}
 .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:20px}
 .grp h3{border-bottom:2px solid var(--ink);padding-bottom:6px}
 .grp .fn{font-weight:400;color:var(--soft);font-size:15px}
@@ -92,87 +63,127 @@ h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:700}
 .ck input:checked+span{background:var(--yel);border-color:#111}
 .ck input:checked+span::after{content:"";width:8px;height:14px;border:solid #111;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
 .prog{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:8px}
-.bar{flex:1 1 200px;height:12px;background:var(--plane);border-radius:999px;overflow:hidden}
+.bar{flex:1 1 200px;height:8px;background:var(--plane);border-radius:999px;overflow:hidden}
 .bar div{height:100%;background:var(--ink);width:0;transition:width .3s}
 .count{font-weight:700;white-space:nowrap}
 .foot{background:#111;color:#f1f1ee}
 .foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
 .foot p{margin:0 0 10px;color:#c9c9c4}
 .foot a{color:var(--yel)}
-@media(max-width:900px){.shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.book{flex:0 0 200px;scroll-snap-align:start}.hero,.lesson,.foot .cols{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .dol{grid-column:1/-1}}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:10px}.checks{grid-template-columns:minmax(0,1fr)}.book{flex-basis:170px}}
+/* module view */
+.shell{max-width:1180px;margin:0 auto;padding:28px max(5vw,16px) 56px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start;font-size:17px;line-height:1.6}
+.rail{position:sticky;top:20px}
+.back{display:inline-block;font-size:14px;margin-bottom:14px;text-underline-offset:4px}
+.rail .mnum{font-size:13px;font-weight:700;margin:0}
+.rail .mt{font-size:26px;font-weight:500;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.rail .meta{font-size:13px;color:var(--soft);margin:0 0 18px}
+.rail .bar{margin-bottom:6px;flex:none}
+.rail .cnt{font-size:13px;color:var(--soft);margin:0 0 20px}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.stops button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:8px;font-size:15px}
+.stops i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font-style:normal;font-size:13px;font-weight:700}
+.stops .done i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stops .cur{background:var(--tint);font-weight:700}
+.stops .cur i{background:var(--yel);color:#111;border-color:#111}
+.page p{max-width:66ch;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.card{background:var(--tint);border-radius:12px;padding:16px}
+.card p{margin:0;font-size:16px}
+.card .ex{margin-top:8px;font-size:15px;color:var(--soft)}
+.call{border-left:6px solid var(--yel);background:var(--tint);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;max-width:66ch}
+.call p{margin:0}
+.scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:500}
+td:first-child{font-weight:700}
+.q{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;max-width:720px}
+.q>p{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:none;border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.why{margin:10px 0 0;font-size:15px}
+.why.g{color:var(--ok)}.why.b{color:var(--bad)}
+.act{background:var(--tint);border-radius:12px;padding:16px;margin:16px 0;max-width:720px}
+.act .ph{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.act pre{margin:0 0 10px;white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+.act p{margin:0;font-size:15px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.score{font-weight:700;font-size:19px;margin:18px 0 0}
+ul.take{padding-left:20px;max-width:66ch;margin:0}
+ul.take li{margin-bottom:8px}
+dl{max-width:66ch;margin:0}
+dt{font-weight:700;margin-top:10px}
+dd{margin:0}
+@media(max-width:1000px){.shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.book{flex:0 0 210px;scroll-snap-align:start}}
+@media(max-width:860px){.hero,.foot .cols,.checks{grid-template-columns:minmax(0,1fr)}.shell{grid-template-columns:minmax(0,1fr);gap:8px}.rail{position:static}.stops{display:none}.cards{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.book,.bar div{transition:none}}
 </style>
 </head>
 <body>
-<header class="band top wrap">
-  <div class="brand" data-k="brand"></div>
-  <div class="lang" role="group" aria-label="Language">
-    <button id="l-en" data-l="en">EN</button><button id="l-es" data-l="es">ES</button><button id="l-pt" data-l="pt">PT</button>
-  </div>
+<header class="top">
+  <a class="brand" href="../index.html"><span id="homeName"></span></a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="pt">PT</button></div>
 </header>
 
-<section class="band" style="padding-top:28px">
-  <div class="wrap">
-    <div class="hero">
-      <h1 data-k="title"></h1>
-      <div>
-        <p class="lead" data-k="lead"></p>
-        <div class="btns"><a class="btn main" href="#m1" data-k="cta1"></a><a class="btn" href="#checklist" data-k="cta2"></a></div>
-        <p class="note" data-k="proto"></p>
+<div id="home">
+  <section class="band">
+    <div class="wrap">
+      <div class="hero">
+        <h1 data-u="title"></h1>
+        <div>
+          <p class="lead" data-u="lead"></p>
+          <div class="btns"><a class="btn main" href="#m1" id="startBtn"></a><a class="btn" href="#checklist" data-u="ckBtn"></a></div>
+          <p class="note" data-u="proto"></p>
+        </div>
       </div>
+      <div class="shelf" id="shelf"></div>
     </div>
-    <div class="shelf" id="shelf"></div>
-  </div>
-</section>
-
-<section class="band" id="modules" style="padding-top:8px">
-  <div class="wrap">
-    <h2 data-k="modsH"></h2>
-    <div class="mods" id="mods"></div>
-  </div>
-</section>
-
-<section class="band plane" id="lesson">
-  <div class="wrap">
-    <div class="tabs" id="tabs" role="group"></div>
-    <div class="lesson">
+  </section>
+  <section class="band plane" id="checklist">
+    <div class="wrap">
+      <h2 data-u="ckH"></h2>
+      <p class="lead" data-u="ckLead" style="margin-bottom:0"></p>
+      <div class="prog"><div class="bar"><div id="ckFill"></div></div><span class="count" id="ckCount"></span><button class="btn" id="copyCk" data-u="copyCk"></button><button class="btn" id="resetCk" data-u="reset"></button></div>
+      <div class="checks" id="checks"></div>
+    </div>
+  </section>
+  <footer class="band foot">
+    <div class="wrap cols">
       <div>
-        <h2 id="lesTitle"></h2>
-        <p class="meta" id="lesMeta"></p>
-        <p id="lesIntro" style="margin:0"></p>
-        <ol class="rules" id="rules"></ol>
-        <div class="extra" id="extra"></div>
+        <h3 data-u="fH"></h3>
+        <p data-u="f1"></p>
+        <p><a href="https://www.dol.gov/agencies/eta/advisories/ten-07-25">DOL AI Literacy Framework (TEN 07-25)</a> · <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></p>
       </div>
-      <div class="ex" id="ex" aria-live="polite"></div>
+      <div><p data-u="f2"></p><p data-u="f3"></p></div>
     </div>
-    <div class="pager"><button class="btn" id="prev"></button><button class="btn main" id="next"></button></div>
-  </div>
-</section>
+  </footer>
+</div>
 
-<section class="band" id="checklist">
-  <div class="wrap">
-    <h2 data-k="ckH"></h2>
-    <p class="lead" data-k="ckLead" style="margin-bottom:0"></p>
-    <div class="prog"><div class="bar"><div id="barFill"></div></div><span class="count" id="count"></span><button class="btn" id="copy" data-k="copyB"></button><button class="btn" id="reset" data-k="resetB"></button></div>
-    <div class="checks" id="checks"></div>
+<div id="mod" hidden>
+  <div class="shell">
+    <aside class="rail">
+      <a class="back" href="#" id="back"></a>
+      <p class="mnum" id="mNum"></p>
+      <p class="mt" id="mTitle"></p>
+      <p class="meta" id="mMeta"></p>
+      <div class="bar"><div id="fill"></div></div>
+      <p class="cnt" id="cnt"></p>
+      <ol class="stops" id="stops"></ol>
+    </aside>
+    <main>
+      <div class="page" id="page"></div>
+      <div class="pager"><button class="btn" id="prev"></button><button class="btn main" id="next"></button></div>
+    </main>
   </div>
-</section>
+</div>
 
-<footer class="band foot">
-  <div class="wrap cols">
-    <div>
-      <h3 data-k="fH"></h3>
-      <p data-k="f1"></p>
-      <p><a href="https://www.dol.gov/agencies/eta/advisories/ten-07-25">DOL AI Literacy Framework (TEN 07-25)</a> · <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></p>
-    </div>
-    <div>
-      <p data-k="f2"></p>
-      <p data-k="f3"></p>
-    </div>
-  </div>
-</footer>
-
+<script>window.KIT={};</script>
+<script src="content/en.js"></script>
+<script src="content/es.js"></script>
+<script src="content/pt.js"></script>
 <script>
 {
 const icons=[
@@ -182,179 +193,108 @@ const icons=[
  '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><rect x="6" y="8" width="44" height="40" rx="6"/><path d="M15 28l8 8 17-17" stroke-linecap="round"/></svg>',
  '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path d="M28 5l19 7v13c0 13-8 22-19 26C17 47 9 38 9 25V12z"/><path d="M20 28l6 6 11-12" stroke-linecap="round"/></svg>'
 ];
-const dolAreas=["Understanding AI Principles","Exploring AI Uses","Directing AI Effectively","Evaluating AI Outputs","Using AI Responsibly"];
-const durs=[15,20,20,20,15];
-const T={
-pt:{brand:"IA Prática para Pequenos Negócios",title:"IA prática para pequenos negócios",lead:"Um kit gratuito em português, inglês e espanhol para donos e equipes de empresas de 5 a 50 pessoas: cinco módulos curtos, cada um com um exercício prático, e um checklist de uso seguro.",cta1:"Começar pelo módulo 1",cta2:"Abrir o checklist",proto:"Protótipo em revisão. Os cinco módulos e o checklist estão completos; guias em PDF e vídeos virão depois.",modsH:"Cinco módulos, um para cada área do framework do Departamento do Trabalho",learn:"Você vai aprender",area:"Área do framework DOL",mod:"Módulo",fmt:"aula curta e exercício",prev:"Anterior",next:"Próximo",checkB:"Conferir",againB:"Tentar de novo",copyTpl:"Copiar modelo",copied:"Copiado",res:(h,n)=>h===n?`Você acertou ${h} de ${n}. Perfeito.`:`Você acertou ${h} de ${n}. Veja as explicações.`,
-mods:[
-{n:"Entender a IA",s:"Entender",d:"O que a IA faz bem, onde ela erra e por que ela não sabe as coisas como uma pessoa.",l:["Como um assistente de IA gera respostas","O que ele faz bem e onde falha","Por que a resposta é um rascunho"],
-intro:"Um assistente de IA, como o ChatGPT ou o Claude, escreve prevendo quais palavras fazem sentido em seguida, com base em muito texto que leu durante o treinamento. Ele é ótimo com linguagem, mas não sabe nada sobre a sua empresa além do que você conta.",
-rules:["É ótimo para escrever, resumir, traduzir e organizar ideias.","Não conhece seus preços, sua agenda nem seus clientes, a menos que você informe ou ele esteja ligado ao seu sistema.","Pode inventar com toda a segurança. Por isso a resposta é um rascunho, não a palavra final."],
-ex:{type:"sort",h:"Exercício: verdadeiro ou falso?",task:"Marque cada frase.",opts:["Verdadeiro","Falso"],items:[{t:"A IA escreve prevendo as palavras mais prováveis.",a:0,w:"Verdadeiro: é assim que ela gera texto."},{t:"Se a resposta veio bem escrita, ela está certa.",a:1,w:"Falso: um texto bonito pode estar errado."},{t:"A IA sabe o preço atual dos meus produtos.",a:1,w:"Falso: só se você informar ou ela estiver ligada ao seu sistema."},{t:"A IA pode traduzir um aviso para o inglês em segundos.",a:0,w:"Verdadeiro, mas peça para alguém que fala o idioma revisar."}]}},
-{n:"Achar usos no seu negócio",s:"Achar usos",d:"Onde a IA economiza tempo numa empresa de 5 a 50 pessoas.",l:["Mapear as tarefas repetitivas da semana","Ideias por setor: escritório, clínica, loja, transporte","Escolher a primeira tarefa para testar"],
-intro:"Os melhores primeiros usos são tarefas repetitivas, com texto, que tomam tempo toda semana e que uma pessoa ainda revisa no final. Decisões sobre clientes continuam com gente.",
-rules:["Liste as tarefas que se repetem toda semana e quanto tempo cada uma leva.","Comece por uma tarefa de texto de baixo risco, como rascunhos, resumos e traduções.","Meça o tempo antes e depois por duas semanas antes de passar para a próxima."],
-extra:{h:"Ideias por setor",list:["Escritório: triagem de e-mails, resumo de documentos","Clínica: lembretes de consulta, respostas sobre horários","Loja: descrições de produtos, perguntas sobre estoque","Transporte: avisos de status de entrega"]},
-ex:{type:"sort",h:"Exercício: bom primeiro uso?",task:"Escolha para cada tarefa.",opts:["Bom uso","Deixe com uma pessoa"],items:[{t:"Rascunhar respostas para pedidos de orçamento por e-mail",a:0,w:"Bom uso: é repetitivo e alguém revisa antes de enviar."},{t:"Decidir se um cliente tem direito a reembolso",a:1,w:"Pessoa: é uma decisão que afeta o cliente e a empresa."},{t:"Resumir as anotações da reunião semanal",a:0,w:"Bom uso: economiza tempo e o risco é baixo."},{t:"Responder a uma pergunta sobre o remédio de um pet",a:1,w:"Pessoa: assuntos de saúde vão para quem é qualificado."}]}},
-{n:"Pedir do jeito certo",s:"Pedir",d:"Como escrever instruções claras e ter respostas úteis na primeira tentativa.",l:["Contexto, tarefa, formato e tom","Um modelo pronto para copiar","Como pedir em português, inglês ou espanhol"],
-intro:"A IA responde melhor quando recebe o que uma pessoa nova na equipe também precisaria: quem você é, o que fazer, em que formato e com qual tom.",
-rules:["Contexto: quem você é e para quem é a resposta.","Tarefa e formato: o que fazer, o tamanho e o jeito de entregar.","Tom e idioma: gentil, direto ou formal; em português, inglês ou espanhol."],
-tpl:{h:"Modelo para copiar",text:"Contexto: Sou [função] em [tipo de empresa].\nTarefa: [o que fazer].\nFormato: [tamanho e estrutura].\nTom e idioma: [tom], em [idioma]."},
-ex:{type:"pick",h:"Exercício: qual pedido gera a melhor resposta?",task:"Escolha um.",opts:[{t:"A. Escreve um e-mail pro cliente sobre a consulta.",ok:0,w:"O pedido A obriga a IA a adivinhar tudo: quem, o quê, quando e como."},{t:"B. Sou recepcionista de uma clínica veterinária. Escreva um e-mail de até 5 linhas avisando a cliente Ana que a consulta do gato dela passou de quinta para sexta às 10h. Tom gentil, em inglês, terminando com um pedido de confirmação.",ok:1,w:"O pedido B traz contexto, tarefa, formato, tom e idioma."}]}},
-{n:"Conferir as respostas",s:"Conferir",d:"Como pegar o erro da IA antes que ele chegue ao cliente.",l:["Reconhecer uma alucinação","Checar com a fonte da empresa","Quando passar para uma pessoa"],
-intro:"A IA escreve com segurança mesmo quando erra. Esse erro confiante se chama alucinação. Antes de mandar qualquer texto para um cliente, alguém da equipe confere três coisas.",
-rules:["Confira o que pode custar caro: preços, prazos, horários, endereços e promessas.","Compare com a fonte da empresa, como a tabela de preços, a política ou a agenda. Nunca com a memória.","Na dúvida, uma pessoa decide. Perguntas sobre saúde, dinheiro ou lei vão para o responsável."],
-ex:{type:"spot",h:"Exercício: encontre os erros",task:"Uma cliente perguntou à padaria pelo WhatsApp. Toque nas frases da resposta da IA que precisam ser corrigidas antes de enviar.",polH:"Regras da Padaria Sol (fictícia)",pol:"Seg. a sáb., das 7h às 19h. Fechada aos domingos. Bolos sob encomenda: 48 horas de antecedência. Entrega até 5 km, taxa de $5.",ask:"Vocês abrem domingo? E entregam em Kissimmee?",items:[{t:"Olá! Abrimos de segunda a sábado, das 7h às 19h.",bad:0,w:"Correto: bate com as regras."},{t:"Aos domingos funcionamos das 8h às 12h.",bad:1,w:"Inventado: a padaria fecha aos domingos."},{t:"Bolos sob encomenda pedem 48 horas de antecedência.",bad:0,w:"Correto: bate com as regras."},{t:"Entregamos em toda a região de Orlando, sem taxa.",bad:1,w:"Inventado: a entrega vai até 5 km e custa $5."}]}},
-{n:"Usar com responsabilidade",s:"Responsabilidade",d:"O que nunca colocar na IA e como proteger clientes e empresa.",l:["Dados que não entram: documentos, senhas, saúde","Transparência com o cliente","Regras simples da empresa para uso de IA"],
-intro:"O que você digita numa ferramenta de IA pode ficar guardado fora da sua empresa. A regra é simples: dado pessoal ou sigiloso não entra, e o cliente sabe quando fala com um assistente virtual.",
-rules:["Nunca coloque documentos, senhas, números de cartão ou dados de saúde de clientes.","Prefira contas empresariais, que costumam ter regras mais rígidas sobre o uso dos seus dados, e leia os termos.","Diga ao cliente quando ele está falando com um assistente virtual e ofereça uma pessoa."],
-ex:{type:"sort",h:"Exercício: pode colocar na IA?",task:"Escolha para cada item.",opts:["Pode usar","Não coloque"],items:[{t:"O texto do cardápio que já está no seu site",a:0,w:"Pode: a informação já é pública."},{t:"A foto do passaporte de um cliente",a:1,w:"Não coloque: é um documento pessoal."},{t:"A senha do sistema de agendamento",a:1,w:"Não coloque: senha nunca vai para a IA."},{t:"Um rascunho de post sobre a promoção da semana",a:0,w:"Pode: não tem dado pessoal."},{t:"Um e-mail de cliente com o número do cartão",a:1,w:"Não coloque: apague o número antes, ou não use."}]}}],
-ckH:"Checklist de uso seguro de IA",ckLead:"Doze itens para o balcão ou a parede da equipe, organizados pelas quatro funções do NIST AI Risk Management Framework.",copyB:"Copiar checklist",resetB:"Limpar",of:"de",
-groups:[{h:"Regras",f:"Governar",i:["Definimos quem pode usar IA e para quê","Escrevemos o que nunca entra na IA: documentos, senhas, dados de saúde","Há uma pessoa responsável pelas dúvidas sobre IA"]},{h:"Onde usar",f:"Mapear",i:["Listamos as tarefas em que vamos usar IA","Sabemos quais respostas chegam direto ao cliente","Avisamos o cliente quando ele fala com um assistente virtual"]},{h:"Conferir",f:"Medir",i:["Toda resposta com preço, prazo ou promessa é conferida","Conferimos com a fonte oficial da empresa","Testamos nos idiomas que nossos clientes usam"]},{h:"Corrigir",f:"Gerenciar",i:["Erros da IA são anotados e corrigidos","Saúde, dinheiro ou lei vão sempre para uma pessoa","Revisamos estas regras a cada 3 meses"]}],
-fH:"Como o kit foi construído",f1:"Os cinco módulos seguem as cinco áreas de conteúdo do AI Literacy Framework do Departamento do Trabalho dos EUA (TEN 07-25, fevereiro de 2026), com prática em cada módulo, como o framework recomenda. O checklist segue as quatro funções do NIST AI Risk Management Framework: governar, mapear, medir e gerenciar.",f2:"Material gratuito e aberto, sem venda de serviços. Empresas e pessoas dos exercícios são fictícias.",f3:"Elaborado por Cassio Gainett. Protótipo, versão de prévia."},
-
-en:{brand:"Practical AI for Small Business",title:"Practical AI for small business",lead:"A free kit in English, Spanish and Portuguese for owners and teams at businesses with 5 to 50 people: five short modules, each with a hands-on exercise, plus a safe-use checklist.",cta1:"Start with module 1",cta2:"Open the checklist",proto:"Prototype under review. All five modules and the checklist are complete; PDF guides and videos will follow.",modsH:"Five modules, one for each area of the Department of Labor framework",learn:"You will learn",area:"DOL framework area",mod:"Module",fmt:"short lesson and exercise",prev:"Previous",next:"Next",checkB:"Check",againB:"Try again",copyTpl:"Copy template",copied:"Copied",res:(h,n)=>h===n?`You got ${h} of ${n}. Perfect.`:`You got ${h} of ${n}. See the explanations.`,
-mods:[
-{n:"Understand AI",s:"Understand",d:"What AI does well, where it fails, and why it doesn't know things the way a person does.",l:["How an AI assistant produces answers","What it does well and where it fails","Why its answer is a draft"],
-intro:"An AI assistant such as ChatGPT or Claude writes by predicting which words make sense next, based on huge amounts of text it read during training. It is great with language, but it knows nothing about your business beyond what you tell it.",
-rules:["Great for writing, summarizing, translating and organizing ideas.","It doesn't know your prices, calendar or customers unless you tell it or it is connected to your system.","It can make things up with full confidence. Treat its answer as a draft, not the final word."],
-ex:{type:"sort",h:"Exercise: true or false?",task:"Mark each statement.",opts:["True","False"],items:[{t:"AI writes by predicting the most likely next words.",a:0,w:"True: that is how it produces text."},{t:"If the answer is well written, it is correct.",a:1,w:"False: polished text can still be wrong."},{t:"AI knows the current prices of my products.",a:1,w:"False: only if you tell it or it is connected to your system."},{t:"AI can translate a notice into Spanish in seconds.",a:0,w:"True, but have a fluent speaker review it."}]}},
-{n:"Find uses in your business",s:"Find uses",d:"Where AI saves time in a business of 5 to 50 people.",l:["Map the week's repetitive tasks","Ideas by sector: office, clinic, store, transport","Pick the first task to test"],
-intro:"The best first uses are repetitive text tasks that eat time every week and that a person still reviews at the end. Decisions about customers stay with people.",
-rules:["List the tasks that repeat every week and how long each one takes.","Start with one low-risk text task, such as drafts, summaries or translations.","Measure the time before and after for two weeks before moving to the next one."],
-extra:{h:"Ideas by sector",list:["Office: sorting email, summarizing documents","Clinic: appointment reminders, answers about hours","Store: product descriptions, stock questions","Transport: delivery status updates"]},
-ex:{type:"sort",h:"Exercise: good first use?",task:"Choose for each task.",opts:["Good use","Leave it to a person"],items:[{t:"Drafting replies to quote requests by email",a:0,w:"Good use: it is repetitive, and someone reviews it before sending."},{t:"Deciding whether a customer gets a refund",a:1,w:"Person: it is a decision that affects the customer and the business."},{t:"Summarizing notes from the weekly meeting",a:0,w:"Good use: it saves time and the risk is low."},{t:"Answering a question about a pet's medication",a:1,w:"Person: health questions go to someone qualified."}]}},
-{n:"Ask the right way",s:"Ask",d:"How to write clear instructions and get useful answers on the first try.",l:["Context, task, format and tone","A ready-to-copy template","Asking in English, Spanish or Portuguese"],
-intro:"AI answers better when it gets what a new team member would also need: who you are, what to do, in what format and with what tone.",
-rules:["Context: who you are and who the answer is for.","Task and format: what to do, how long, and how to deliver it.","Tone and language: friendly, direct or formal; in English, Spanish or Portuguese."],
-tpl:{h:"Template to copy",text:"Context: I am the [role] at a [type of business].\nTask: [what to do].\nFormat: [length and structure].\nTone and language: [tone], in [language]."},
-ex:{type:"pick",h:"Exercise: which request gets the better answer?",task:"Pick one.",opts:[{t:"A. Write an email to the client about the appointment.",ok:0,w:"Request A forces the AI to guess everything: who, what, when and how."},{t:"B. I am the receptionist at a vet clinic. Write an email of up to 5 lines telling our client Ana that her cat's appointment moved from Thursday to Friday at 10 am. Friendly tone, in Spanish, ending by asking her to confirm.",ok:1,w:"Request B gives context, task, format, tone and language."}]}},
-{n:"Check the answers",s:"Check",d:"How to catch an AI mistake before it reaches a customer.",l:["Recognize a hallucination","Check against the business's own source","Know when to hand off to a person"],
-intro:"AI writes confidently even when it is wrong. That confident mistake is called a hallucination. Before any text goes to a customer, someone on the team checks three things.",
-rules:["Check what can cost you: prices, deadlines, hours, addresses and promises.","Compare with the business's own source, such as the price list, policy or calendar. Never with memory.","When in doubt, a person decides. Health, money or legal questions go to whoever is responsible."],
-ex:{type:"spot",h:"Exercise: find the mistakes",task:"A customer messaged the bakery on WhatsApp. Tap the sentences in the AI's reply that must be fixed before sending.",polH:"Sol Bakery rules (fictional)",pol:"Mon to Sat, 7 am to 7 pm. Closed Sundays. Custom cakes: 48 hours' notice. Delivery within 5 km, $5 fee.",ask:"Are you open on Sunday? Do you deliver to Kissimmee?",items:[{t:"Hi! We're open Monday to Saturday, 7 am to 7 pm.",bad:0,w:"Correct: matches the rules."},{t:"On Sundays we're open 8 am to noon.",bad:1,w:"Made up: the bakery is closed on Sundays."},{t:"Custom cakes need 48 hours' notice.",bad:0,w:"Correct: matches the rules."},{t:"We deliver anywhere in the Orlando area, free of charge.",bad:1,w:"Made up: delivery is within 5 km and costs $5."}]}},
-{n:"Use AI responsibly",s:"Responsibility",d:"What never goes into AI, and how to protect customers and the business.",l:["Data that stays out: documents, passwords, health","Being open with customers","Simple house rules for AI use"],
-intro:"What you type into an AI tool may be stored outside your business. The rule is simple: personal or confidential data stays out, and customers know when they are talking to a virtual assistant.",
-rules:["Never enter documents, passwords, card numbers or customers' health data.","Prefer business accounts, which usually have stricter rules on how your data is used, and read the terms.","Tell customers when they are talking to a virtual assistant, and offer a person."],
-ex:{type:"sort",h:"Exercise: can it go into AI?",task:"Choose for each item.",opts:["OK to use","Keep it out"],items:[{t:"The menu text already on your website",a:0,w:"OK: it is already public."},{t:"A photo of a customer's passport",a:1,w:"Keep it out: it is a personal document."},{t:"The password to your booking system",a:1,w:"Keep it out: passwords never go into AI."},{t:"A draft post about this week's promotion",a:0,w:"OK: it has no personal data."},{t:"A customer email that includes a card number",a:1,w:"Keep it out: delete the number first, or don't use it."}]}}],
-ckH:"AI safe-use checklist",ckLead:"Twelve items for the counter or the team wall, organized by the four functions of the NIST AI Risk Management Framework.",copyB:"Copy checklist",resetB:"Clear",of:"of",
-groups:[{h:"Rules",f:"Govern",i:["We decided who may use AI and for what","We wrote down what never goes into AI: documents, passwords, health data","One person answers questions about AI"]},{h:"Where to use it",f:"Map",i:["We listed the tasks where we will use AI","We know which answers reach customers directly","We tell customers when they are talking to a virtual assistant"]},{h:"Check",f:"Measure",i:["Every answer with a price, deadline or promise is checked","We check against the business's official source","We test in the languages our customers use"]},{h:"Fix",f:"Manage",i:["AI mistakes are logged and fixed","Health, money or legal matters always go to a person","We review these rules every 3 months"]}],
-fH:"How the kit was built",f1:"The five modules follow the five content areas of the U.S. Department of Labor's AI Literacy Framework (TEN 07-25, February 2026), with hands-on practice in every module, as the framework recommends. The checklist follows the four functions of the NIST AI Risk Management Framework: govern, map, measure and manage.",f2:"Free, open material. Nothing for sale. Businesses and people in the exercises are fictional.",f3:"Created by Cassio Gainett. Prototype, preview version."},
-
-es:{brand:"IA Práctica para Pequeños Negocios",title:"IA práctica para pequeños negocios",lead:"Un kit gratuito en español, inglés y portugués para dueños y equipos de empresas de 5 a 50 personas: cinco módulos cortos, cada uno con un ejercicio práctico, y una lista de uso seguro.",cta1:"Empezar por el módulo 1",cta2:"Abrir la lista",proto:"Prototipo en revisión. Los cinco módulos y la lista están completos; las guías en PDF y los videos vendrán después.",modsH:"Cinco módulos, uno por cada área del marco del Departamento de Trabajo",learn:"Vas a aprender",area:"Área del marco DOL",mod:"Módulo",fmt:"lección corta y ejercicio",prev:"Anterior",next:"Siguiente",checkB:"Revisar",againB:"Intentar de nuevo",copyTpl:"Copiar plantilla",copied:"Copiado",res:(h,n)=>h===n?`Acertaste ${h} de ${n}. Perfecto.`:`Acertaste ${h} de ${n}. Mira las explicaciones.`,
-mods:[
-{n:"Entender la IA",s:"Entender",d:"Lo que la IA hace bien, dónde se equivoca y por qué no sabe las cosas como una persona.",l:["Cómo un asistente de IA genera respuestas","Qué hace bien y dónde falla","Por qué su respuesta es un borrador"],
-intro:"Un asistente de IA, como ChatGPT o Claude, escribe prediciendo qué palabras tienen sentido a continuación, a partir de muchísimo texto que leyó durante su entrenamiento. Es excelente con el lenguaje, pero no sabe nada de tu empresa más allá de lo que tú le cuentes.",
-rules:["Es excelente para escribir, resumir, traducir y organizar ideas.","No conoce tus precios, tu agenda ni tus clientes, a menos que se los des o esté conectada a tu sistema.","Puede inventar con total seguridad. Su respuesta es un borrador, no la última palabra."],
-ex:{type:"sort",h:"Ejercicio: ¿verdadero o falso?",task:"Marca cada frase.",opts:["Verdadero","Falso"],items:[{t:"La IA escribe prediciendo las palabras más probables.",a:0,w:"Verdadero: así genera el texto."},{t:"Si la respuesta está bien escrita, es correcta.",a:1,w:"Falso: un texto bonito puede estar equivocado."},{t:"La IA sabe el precio actual de mis productos.",a:1,w:"Falso: solo si se lo das o está conectada a tu sistema."},{t:"La IA puede traducir un aviso al inglés en segundos.",a:0,w:"Verdadero, pero pide que lo revise alguien que hable el idioma."}]}},
-{n:"Encontrar usos en tu negocio",s:"Encontrar usos",d:"Dónde la IA ahorra tiempo en una empresa de 5 a 50 personas.",l:["Mapear las tareas repetitivas de la semana","Ideas por sector: oficina, clínica, tienda, transporte","Elegir la primera tarea para probar"],
-intro:"Los mejores primeros usos son tareas repetitivas de texto, que quitan tiempo cada semana y que una persona revisa al final. Las decisiones sobre clientes siguen en manos de personas.",
-rules:["Haz una lista de las tareas que se repiten cada semana y cuánto tiempo toma cada una.","Empieza con una tarea de texto de bajo riesgo, como borradores, resúmenes o traducciones.","Mide el tiempo antes y después durante dos semanas antes de pasar a la siguiente."],
-extra:{h:"Ideas por sector",list:["Oficina: clasificar correos, resumir documentos","Clínica: recordatorios de citas, respuestas sobre horarios","Tienda: descripciones de productos, preguntas de inventario","Transporte: avisos del estado de entregas"]},
-ex:{type:"sort",h:"Ejercicio: ¿buen primer uso?",task:"Elige para cada tarea.",opts:["Buen uso","Déjalo a una persona"],items:[{t:"Redactar respuestas a pedidos de cotización por correo",a:0,w:"Buen uso: es repetitivo y alguien revisa antes de enviar."},{t:"Decidir si un cliente tiene derecho a un reembolso",a:1,w:"Persona: es una decisión que afecta al cliente y a la empresa."},{t:"Resumir las notas de la reunión semanal",a:0,w:"Buen uso: ahorra tiempo y el riesgo es bajo."},{t:"Responder una pregunta sobre el medicamento de una mascota",a:1,w:"Persona: los temas de salud van a alguien calificado."}]}},
-{n:"Pedir de la forma correcta",s:"Pedir",d:"Cómo escribir instrucciones claras y obtener respuestas útiles al primer intento.",l:["Contexto, tarea, formato y tono","Una plantilla lista para copiar","Cómo pedir en español, inglés o portugués"],
-intro:"La IA responde mejor cuando recibe lo mismo que necesitaría una persona nueva en el equipo: quién eres, qué hacer, en qué formato y con qué tono.",
-rules:["Contexto: quién eres y para quién es la respuesta.","Tarea y formato: qué hacer, qué extensión y cómo entregarlo.","Tono e idioma: amable, directo o formal; en español, inglés o portugués."],
-tpl:{h:"Plantilla para copiar",text:"Contexto: Soy [función] en [tipo de empresa].\nTarea: [qué hacer].\nFormato: [extensión y estructura].\nTono e idioma: [tono], en [idioma]."},
-ex:{type:"pick",h:"Ejercicio: ¿qué pedido da la mejor respuesta?",task:"Elige uno.",opts:[{t:"A. Escribe un correo al cliente sobre la cita.",ok:0,w:"El pedido A obliga a la IA a adivinarlo todo: quién, qué, cuándo y cómo."},{t:"B. Soy recepcionista de una clínica veterinaria. Escribe un correo de hasta 5 líneas avisando a nuestra clienta Ana que la cita de su gato pasó del jueves al viernes a las 10 h. Tono amable, en inglés, y termina pidiendo que confirme.",ok:1,w:"El pedido B da contexto, tarea, formato, tono e idioma."}]}},
-{n:"Revisar las respuestas",s:"Revisar",d:"Cómo atrapar el error de la IA antes de que llegue al cliente.",l:["Reconocer una alucinación","Comparar con la fuente de la empresa","Cuándo pasar a una persona"],
-intro:"La IA escribe con seguridad incluso cuando se equivoca. Ese error seguro se llama alucinación. Antes de enviar cualquier texto a un cliente, alguien del equipo revisa tres cosas.",
-rules:["Revisa lo que puede salir caro: precios, plazos, horarios, direcciones y promesas.","Compara con la fuente de la empresa, como la lista de precios, la política o la agenda. Nunca con la memoria.","Ante la duda, decide una persona. Salud, dinero o temas legales van al responsable."],
-ex:{type:"spot",h:"Ejercicio: encuentra los errores",task:"Una clienta escribió a la panadería por WhatsApp. Toca las frases de la respuesta de la IA que hay que corregir antes de enviar.",polH:"Reglas de la Panadería Sol (ficticia)",pol:"Lun. a sáb., de 7 a 19 h. Cerrada los domingos. Pasteles por encargo: 48 horas de anticipación. Entrega hasta 5 km, cargo de $5.",ask:"¿Abren el domingo? ¿Entregan en Kissimmee?",items:[{t:"¡Hola! Abrimos de lunes a sábado, de 7 a 19 h.",bad:0,w:"Correcto: coincide con las reglas."},{t:"Los domingos abrimos de 8 a 12 h.",bad:1,w:"Inventado: la panadería cierra los domingos."},{t:"Los pasteles por encargo piden 48 horas de anticipación.",bad:0,w:"Correcto: coincide con las reglas."},{t:"Entregamos en toda el área de Orlando, sin cargo.",bad:1,w:"Inventado: la entrega es hasta 5 km y cuesta $5."}]}},
-{n:"Usar la IA con responsabilidad",s:"Responsabilidad",d:"Lo que nunca debe entrar en la IA y cómo proteger a clientes y empresa.",l:["Datos que no entran: documentos, contraseñas, salud","Transparencia con el cliente","Reglas simples de la empresa para usar IA"],
-intro:"Lo que escribes en una herramienta de IA puede quedar guardado fuera de tu empresa. La regla es simple: los datos personales o confidenciales no entran, y el cliente sabe cuándo habla con un asistente virtual.",
-rules:["Nunca pongas documentos, contraseñas, números de tarjeta ni datos de salud de clientes.","Prefiere cuentas empresariales, que suelen tener reglas más estrictas sobre el uso de tus datos, y lee los términos.","Dile al cliente cuándo habla con un asistente virtual y ofrécele una persona."],
-ex:{type:"sort",h:"Ejercicio: ¿puede entrar en la IA?",task:"Elige para cada caso.",opts:["Se puede usar","No lo pongas"],items:[{t:"El texto del menú que ya está en tu sitio web",a:0,w:"Se puede: ya es público."},{t:"La foto del pasaporte de un cliente",a:1,w:"No lo pongas: es un documento personal."},{t:"La contraseña del sistema de citas",a:1,w:"No lo pongas: las contraseñas nunca van a la IA."},{t:"Un borrador de publicación sobre la promoción de la semana",a:0,w:"Se puede: no tiene datos personales."},{t:"Un correo de un cliente con el número de su tarjeta",a:1,w:"No lo pongas: borra el número antes, o no lo uses."}]}}],
-ckH:"Lista de uso seguro de IA",ckLead:"Doce puntos para el mostrador o la pared del equipo, organizados por las cuatro funciones del NIST AI Risk Management Framework.",copyB:"Copiar lista",resetB:"Limpiar",of:"de",
-groups:[{h:"Reglas",f:"Gobernar",i:["Definimos quién puede usar IA y para qué","Escribimos lo que nunca entra en la IA: documentos, contraseñas, datos de salud","Una persona responde las dudas sobre IA"]},{h:"Dónde usarla",f:"Mapear",i:["Listamos las tareas en que usaremos IA","Sabemos qué respuestas llegan directo al cliente","Avisamos al cliente cuando habla con un asistente virtual"]},{h:"Revisar",f:"Medir",i:["Toda respuesta con precio, plazo o promesa se revisa","Revisamos con la fuente oficial de la empresa","Probamos en los idiomas de nuestros clientes"]},{h:"Corregir",f:"Gestionar",i:["Los errores de la IA se anotan y se corrigen","Salud, dinero o temas legales siempre van a una persona","Revisamos estas reglas cada 3 meses"]}],
-fH:"Cómo se construyó el kit",f1:"Los cinco módulos siguen las cinco áreas de contenido del AI Literacy Framework del Departamento de Trabajo de EE. UU. (TEN 07-25, febrero de 2026), con práctica en cada módulo, como recomienda el marco. La lista sigue las cuatro funciones del NIST AI Risk Management Framework: gobernar, mapear, medir y gestionar.",f2:"Material gratuito y abierto, sin venta de servicios. Las empresas y personas de los ejercicios son ficticias.",f3:"Elaborado por Cassio Gainett. Prototipo, versión preliminar."}
-};
+const K=window.KIT;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=store.get("kit-lang");if(!T[lang])lang="en";
-let ticks;try{ticks=JSON.parse(store.get("kit-checks")||"[]")}catch(e){ticks=[]}
-if(!Array.isArray(ticks))ticks=[];
-let cur=0,ans={},checked=false;
+const load=(k,d)=>{try{const v=JSON.parse(store.get(k));return v??d}catch(e){return d}};
+let lang=store.get("kit-lang");if(!K[lang])lang=K.en?"en":Object.keys(K)[0];
+let ticks=load("kit-checks",[]);if(!Array.isArray(ticks))ticks=[];
+let prog=load("kit-prog",{});if(typeof prog!=="object"||!prog)prog={};
+let mi=null,cur=0;
+const ans={};
 const $=id=>document.getElementById(id);
-function fromHash(){const m=/^#m([1-5])$/.exec(location.hash);return m?+m[1]-1:null}
-function renderShelf(t){
-  $("shelf").innerHTML=t.mods.map((m,i)=>`<a class="book${i===cur?" on":""}" href="#m${i+1}">${icons[i]}<div><div class="nm">${m.n}</div><div class="dur">${durs[i]} min</div></div></a>`).join("");
-}
-function renderMods(t){
-  $("mods").innerHTML=t.mods.map((m,i)=>`<div class="row"><div><h3><a href="#m${i+1}">${m.n}</a></h3><p>${m.d}</p></div><div><div class="dol" style="margin-bottom:4px">${t.learn}</div><ul>${m.l.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="dol">${t.area}<b>${dolAreas[i]}</b></div></div>`).join("");
-}
-function score(ex){
-  if(ex.type==="sort")return ex.items.filter((it,i)=>ans[i]===it.a).length;
-  if(ex.type==="pick")return ex.opts.findIndex(o=>o.ok)===ans.pick?1:0;
-  return ex.items.filter((it,i)=>!!it.bad===!!ans[i]).length;
-}
-function renderEx(t){
-  const ex=t.mods[cur].ex;let body="";
-  if(ex.type==="sort"){
-    body=ex.items.map((it,i)=>{const ok=checked?(ans[i]===it.a):null;return `<div class="it${checked?(ok?" good":" bad"):""}"><p>${it.t}</p><div class="seg">${ex.opts.map((o,j)=>`<button data-i="${i}" data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join("")}</div>${checked?`<span class="why ${ok?"g":"b"}">${it.w}</span>`:""}</div>`}).join("");
-  }else if(ex.type==="pick"){
-    body=`<div class="opts">${ex.opts.map((o,i)=>{const p=ans.pick===i;const cls=checked?(o.ok?" good":(p?" bad":"")):"";const why=checked&&(o.ok||p)?`<span class="why ${o.ok?"g":"b"}">${o.w}</span>`:"";return `<button class="opt${cls}" data-p="${i}" aria-pressed="${p}">${o.t}${why}</button>`}).join("")}</div>`;
-  }else{
-    body=`<div class="policy"><b>${ex.polH}</b>${ex.pol}</div><div class="ask">${ex.ask}</div><div class="opts" style="max-width:92%">${ex.items.map((it,i)=>{const p=!!ans[i];let cls="",why="";if(checked){if(it.bad)cls=p?" good":" bad";else if(p)cls=" bad";if(it.bad||p)why=`<span class="why ${(!!it.bad===p)?"g":"b"}">${it.w}</span>`}return `<button class="opt${cls}" data-s="${i}" aria-pressed="${p}">${it.t}${why}</button>`}).join("")}</div>`;
-  }
-  const n=ex.type==="pick"?1:ex.items.length;
-  $("ex").innerHTML=`<h3>${ex.h}</h3><p class="note" style="color:var(--ink)">${ex.task}</p>${body}<div class="btns" style="margin:0"><button class="btn main" id="check">${t.checkB}</button><button class="btn" id="again">${t.againB}</button></div><p class="result">${checked?t.res(score(ex),n):""}</p>`;
-}
-function renderLesson(t){
-  const m=t.mods[cur];
-  $("tabs").innerHTML=t.mods.map((x,i)=>`<button data-m="${i}" aria-pressed="${i===cur}">${i+1}. ${x.s}</button>`).join("");
-  $("lesTitle").textContent=`${t.mod} ${cur+1}: ${m.n}`;
-  $("lesMeta").textContent=`${durs[cur]} min · ${t.fmt} · DOL: ${dolAreas[cur]}`;
-  $("lesIntro").textContent=m.intro;
-  $("rules").innerHTML=m.rules.map((r,i)=>`<li><i>${i+1}</i><span>${r}</span></li>`).join("");
-  const ex=$("extra");
-  if(m.extra){ex.hidden=false;ex.innerHTML=`<h3>${m.extra.h}</h3><ul>${m.extra.list.map(x=>`<li>${x}</li>`).join("")}</ul>`}
-  else if(m.tpl){ex.hidden=false;ex.innerHTML=`<h3>${m.tpl.h}</h3><pre id="tplText"></pre><button class="btn" id="copyTpl">${t.copyTpl}</button>`;$("tplText").textContent=m.tpl.text}
-  else{ex.hidden=true;ex.innerHTML=""}
-  $("prev").textContent="← "+t.prev;$("next").textContent=t.next+" →";
-  $("prev").disabled=cur===0;$("next").disabled=cur===4;
-  renderEx(t);
-}
-function renderChecks(t){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const seen=i=>Array.isArray(prog[i])?prog[i]:[];
+function mark(i,s){const a=new Set(seen(i));a.add(s);prog[i]=[...a];store.set("kit-prog",JSON.stringify(prog));}
+
+function renderHome(t){
+  const u=t.ui,ms=t.modules;
+  const nextM=ms.findIndex((m,i)=>seen(i).length<m.steps.length);
+  $("shelf").innerHTML=ms.map((m,i)=>{const d=Math.min(seen(i).length,m.steps.length),n=m.steps.length;return `<a class="book${i===(nextM<0?0:nextM)?" on":""}" href="#m${i+1}">${icons[i]}<div class="num">${esc(u.module)} ${i+1}</div><div class="nm">${esc(m.title)}</div><p>${esc(m.short)}</p><div class="pg"><div class="mini"><div style="width:${d/n*100}%"></div></div>${d?esc(fill(u.stopsDone,{d,n})):esc(u.notStarted)}</div></a>`}).join("");
+  const sb=$("startBtn"),k=nextM<0?0:nextM;sb.href="#m"+(k+1);sb.textContent=`${u.open} ${u.module.toLowerCase()} ${k+1}`;
   let n=0;
-  $("checks").innerHTML=t.groups.map(g=>`<div class="grp"><h3>${g.h} <span class="fn">· ${g.f}</span></h3>${g.i.map(x=>{const k=n++;return `<label class="ck"><input type="checkbox" id="ck${k}" data-k="${k}" ${ticks.includes(k)?"checked":""}><span></span>${x}</label>`}).join("")}</div>`).join("");
-  updateProg(t);
+  $("checks").innerHTML=t.checklist.map(g=>`<div class="grp"><h3>${esc(g.h)} <span class="fn">· ${esc(g.f)}</span></h3>${g.i.map(x=>{const k=n++;return `<label class="ck"><input type="checkbox" id="ck${k}" data-k="${k}" ${ticks.includes(k)?"checked":""}><span></span>${esc(x)}</label>`}).join("")}</div>`).join("");
+  ckProg(t);
 }
-function updateProg(t){
-  const total=t.groups.reduce((a,g)=>a+g.i.length,0),done=ticks.length;
-  $("barFill").style.width=(done/total*100)+"%";
-  $("count").textContent=`${done} ${t.of} ${total}`;
+function ckProg(t){const total=t.checklist.reduce((a,g)=>a+g.i.length,0);$("ckFill").style.width=(ticks.length/total*100)+"%";$("ckCount").textContent=`${ticks.length} ${t.ui.of} ${total}`;}
+function qHtml(key,it){
+  const a=ans[key];
+  return `<div class="q"><p>${esc(it.q)}</p><div class="opts">${it.opts.map((o,j)=>{let c="";if(a!==undefined){if(j===it.a)c=" good";else if(j===a)c=" bad"}return `<button class="opt${c}" data-q="${key}" data-j="${j}" ${a!==undefined?"disabled":""}>${esc(o)}</button>`}).join("")}</div>${a!==undefined?`<p class="why ${a===it.a?"g":"b"}">${esc(it.why)}</p>`:""}</div>`;
+}
+function page(t){
+  const u=t.ui,s=t.modules[mi].steps[cur],k=mi+"-"+cur;let h=`<h2>${esc(s.h)}</h2>`;
+  const ps=a=>(a||[]).map(x=>`<p>${esc(x)}</p>`).join("");
+  if(s.type==="poll"){
+    const a=ans["p"+k];
+    h+=ps(s.p)+`<div class="q"><p>${esc(s.q)}</p><div class="opts">${s.opts.map((o,j)=>`<button class="opt${a===j?" good":""}" data-poll="${j}">${esc(o.t)}</button>`).join("")}</div>${a!==undefined?`<p class="why">${esc(s.opts[a].r)}</p>`:""}</div>`;
+  }else if(s.type==="read"){
+    h+=ps(s.p);
+    if(s.cards)h+=`<div class="cards">${s.cards.map(c=>`<div class="card"><h3>${esc(c.h)}</h3><p>${esc(c.t)}</p><p class="ex">${esc(c.ex)}</p></div>`).join("")}</div>`;
+    if(s.call)h+=`<div class="call"><p>${esc(s.call)}</p></div>`;
+    h+=ps(s.after);
+    if(s.check)h+=qHtml(k+"-c",s.check);
+  }else if(s.type==="table"){
+    h+=ps(s.p)+`<div class="scroll"><table><tr>${s.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${s.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`+ps(s.after);
+  }else if(s.type==="try"){
+    h+=ps(s.p)+s.acts.map((a,i)=>`<div class="act"><div class="ph"><h3>${esc(a.h)}</h3><button class="btn sm" data-copy="${i}">${esc(u.copy)}</button></div><pre>${esc(a.prompt)}</pre><p><b>${esc(u.notice)}:</b> ${esc(a.note)}</p></div>`).join("");
+  }else if(s.type==="mcq"){
+    h+=ps(s.p)+s.items.map((it,i)=>qHtml(k+"-"+i,it)).join("");
+    if(s.quiz&&s.items.every((it,i)=>ans[k+"-"+i]!==undefined))h+=`<p class="score">${esc(fill(u.score,{h:s.items.filter((it,i)=>ans[k+"-"+i]===it.a).length,n:s.items.length}))}</p>`;
+  }else if(s.type==="wrap"){
+    h+=`<ul class="take">${s.take.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3 style="margin-top:24px">${esc(s.glossH)}</h3><dl>${s.gloss.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("")}</dl><h3 style="margin-top:24px">${esc(s.discH)}</h3><ul class="take">${s.disc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="call"><p>${esc(s.nextUp)}</p></div>`;
+  }
+  $("page").innerHTML=h;
+}
+function renderMod(t){
+  const u=t.ui,m=t.modules[mi],n=m.steps.length,last=cur===n-1,lastM=mi===t.modules.length-1;
+  $("back").textContent="← "+u.allModules;
+  $("mNum").textContent=`${u.level} · ${u.module} ${mi+1}`;$("mTitle").textContent=m.title;$("mMeta").textContent=m.meta;
+  $("fill").style.width=((cur+1)/n*100)+"%";
+  $("cnt").textContent=`${u.stop} ${cur+1} ${u.of} ${n}`;
+  const sn=seen(mi);
+  $("stops").innerHTML=m.steps.map((s,i)=>`<li><button class="${i===cur?"cur":sn.includes(i)?"done":""}" data-go="${i}"><i>${i+1}</i><span>${esc(s.s)}</span></button></li>`).join("");
+  $("prev").textContent="← "+u.prev;$("prev").disabled=cur===0;
+  $("next").textContent=(last?(lastM?u.toChecklist:u.nextModule):u.next)+" →";
+  page(t);
 }
 function render(){
-  const t=T[lang];
+  const t=K[lang],u=t.ui;
   document.documentElement.lang={pt:"pt-BR",en:"en",es:"es"}[lang];
-  document.querySelectorAll("[data-k]").forEach(el=>{if(typeof t[el.dataset.k]==="string")el.textContent=t[el.dataset.k]});
-  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  renderShelf(t);renderMods(t);renderLesson(t);renderChecks(t);
+  document.title=mi===null?"Practical AI Kit":t.modules[mi].title;
+  document.querySelectorAll(".lang button").forEach(b=>{b.hidden=!K[b.dataset.l];b.setAttribute("aria-pressed",b.dataset.l===lang)});
+  document.querySelectorAll("[data-u]").forEach(el=>{el.textContent=u[el.dataset.u]});
+  $("homeName").textContent="← "+u.home;
+  $("home").hidden=mi!==null;$("mod").hidden=mi===null;
+  if(mi===null)renderHome(t);else renderMod(t);
 }
-function go(i,scroll){if(i!==cur){cur=i;ans={};checked=false;}render();if(scroll)$("lesson").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
-function setHash(i){const h="#m"+(i+1);if(location.hash===h)go(i,true);else location.hash=h;}
-window.addEventListener("hashchange",()=>{const i=fromHash();if(i!==null)go(i,true);});
-document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;store.set("kit-lang",lang);render();});
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setHash(+b.dataset.m);});
-$("prev").addEventListener("click",()=>{if(cur>0)setHash(cur-1);});
-$("next").addEventListener("click",()=>{if(cur<4)setHash(cur+1);});
-$("ex").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;const t=T[lang];
-  if(b.id==="check"){checked=true;renderEx(t);return}
-  if(b.id==="again"){checked=false;ans={};renderEx(t);return}
-  if(checked)return;
-  if(b.dataset.o!==undefined)ans[+b.dataset.i]=+b.dataset.o;
-  else if(b.dataset.p!==undefined)ans.pick=+b.dataset.p;
-  else if(b.dataset.s!==undefined){const i=+b.dataset.s;ans[i]=!ans[i];}
-  renderEx(t);
+function route(scroll){
+  const m=/^#m([1-5])$/.exec(location.hash);
+  if(m&&K[lang].modules[+m[1]-1]){
+    const i=+m[1]-1;
+    if(mi!==i){mi=i;const sn=seen(i),n=K[lang].modules[i].steps.length;cur=sn.length&&sn.length<n?Math.max(...sn):0;}
+    mark(mi,cur);render();window.scrollTo(0,0);
+  }else{
+    mi=null;render();
+    if(location.hash==="#checklist")$("checklist").scrollIntoView();else if(scroll)window.scrollTo(0,0);
+  }
+}
+function go(i){cur=i;mark(mi,cur);render();window.scrollTo(0,0);}
+window.addEventListener("hashchange",()=>route(true));
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;store.set("kit-lang",lang);store.set("cci-lang",lang);render();});
+$("back").addEventListener("click",e=>{e.preventDefault();if(location.hash)location.hash="";else route(true);});
+$("stops").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.go);});
+$("prev").addEventListener("click",()=>{if(cur>0)go(cur-1)});
+$("next").addEventListener("click",()=>{const t=K[lang],n=t.modules[mi].steps.length;if(cur<n-1)go(cur+1);else location.hash=mi<t.modules.length-1?"#m"+(mi+2):"#checklist";});
+$("page").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const t=K[lang],k=mi+"-"+cur;
+  if(b.dataset.poll!==undefined){ans["p"+k]=+b.dataset.poll;page(t);}
+  else if(b.dataset.q!==undefined){ans[b.dataset.q]=+b.dataset.j;page(t);}
+  else if(b.dataset.copy!==undefined){try{await navigator.clipboard.writeText(t.modules[mi].steps[cur].acts[+b.dataset.copy].prompt);b.textContent=t.ui.copied;setTimeout(()=>{b.textContent=t.ui.copy},1800)}catch(err){}}
 });
-$("extra").addEventListener("click",async e=>{if(e.target.id!=="copyTpl")return;const t=T[lang];try{await navigator.clipboard.writeText(t.mods[cur].tpl.text);e.target.textContent=t.copied;setTimeout(()=>{e.target.textContent=t.copyTpl},1800);}catch(err){}});
-$("checks").addEventListener("change",e=>{const k=+e.target.dataset.k;ticks=e.target.checked?[...new Set([...ticks,k])]:ticks.filter(x=>x!==k);store.set("kit-checks",JSON.stringify(ticks));updateProg(T[lang]);});
-$("reset").addEventListener("click",()=>{ticks=[];store.set("kit-checks","[]");renderChecks(T[lang]);});
-$("copy").addEventListener("click",async()=>{const t=T[lang];const txt=t.ckH+"\n\n"+t.groups.map(g=>`${g.h} (${g.f})\n`+g.i.map(x=>"[ ] "+x).join("\n")).join("\n\n");try{await navigator.clipboard.writeText(txt);$("copy").textContent=t.copied;setTimeout(()=>{$("copy").textContent=t.copyB},1800);}catch(e){}});
-const h0=fromHash();if(h0!==null)cur=h0;
-render();
-if(h0!==null)$("lesson").scrollIntoView();
+$("checks").addEventListener("change",e=>{const k=+e.target.dataset.k;ticks=e.target.checked?[...new Set([...ticks,k])]:ticks.filter(x=>x!==k);store.set("kit-checks",JSON.stringify(ticks));ckProg(K[lang]);});
+$("resetCk").addEventListener("click",()=>{ticks=[];store.set("kit-checks","[]");renderHome(K[lang]);});
+$("copyCk").addEventListener("click",async()=>{const t=K[lang];const txt=t.ui.ckH+"\n\n"+t.checklist.map(g=>`${g.h} (${g.f})\n`+g.i.map(x=>"[ ] "+x).join("\n")).join("\n\n");try{await navigator.clipboard.writeText(txt);$("copyCk").textContent=t.ui.copied;setTimeout(()=>{$("copyCk").textContent=t.ui.copyCk},1800)}catch(e){}});
+route(false);
 }
 </script>
 </body>
