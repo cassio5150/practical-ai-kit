@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Construa com IA</title>
+<title>Build with AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -114,8 +114,8 @@ td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 <body>
 <header class="band top wrap">
   <div class="brand" data-k="brand"></div>
-  <div class="lang" role="group" aria-label="Idioma / Language">
-    <button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-l="en">EN</button><button data-l="es">ES</button><button data-l="pt">PT</button>
   </div>
 </header>
 
@@ -125,7 +125,7 @@ td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
       <h1 data-k="title"></h1>
       <div>
         <p class="lead" data-k="lead"></p>
-        <div class="btns"><a class="btn main" href="#e1" data-k="cta1"></a><a class="btn" href="#projeto" data-k="cta2"></a></div>
+        <div class="btns"><a class="btn main" href="#e1" data-k="cta1"></a><a class="btn" href="#project" data-k="cta2"></a></div>
         <p class="note" data-k="proto"></p>
       </div>
     </div>
@@ -133,26 +133,26 @@ td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
   </div>
 </section>
 
-<section class="band plane" id="projeto">
+<section class="band plane" id="project">
   <div class="wrap proj">
     <div>
       <h2 data-k="projH"></h2>
       <p class="lead" data-k="projP"></p>
       <ol class="flow" id="flow"></ol>
-      <div class="btns" style="margin-top:20px"><a class="btn main" href="exemplo/index.html" target="_blank" rel="noopener" data-k="openApp"></a></div>
+      <div class="btns" style="margin-top:20px"><a class="btn main" href="example/index.html" target="_blank" rel="noopener" data-k="openApp"></a></div>
     </div>
-    <div class="phone"><iframe src="exemplo/index.html" title="Brilho Clean" loading="lazy"></iframe></div>
+    <div class="phone"><iframe src="example/index.html" title="Brilho Clean" loading="lazy"></iframe></div>
   </div>
 </section>
 
-<section class="band" id="encontros">
+<section class="band" id="sessions">
   <div class="wrap">
     <h2 data-k="modsH"></h2>
     <div class="mods" id="mods"></div>
   </div>
 </section>
 
-<section class="band plane" id="aula">
+<section class="band plane" id="lesson">
   <div class="wrap">
     <div class="tabs" id="tabs" role="group"></div>
     <div class="lesson">
@@ -265,7 +265,7 @@ ex:{type:"sort",h:"Exercício: seguro ou arriscado?",task:"Classifique cada deci
 intro:"O GitHub Pages publica um arquivo HTML como site, sem custo, num endereço como seunome.github.io/calculadora. Depois de publicar, o mais importante é observar três pessoas usando sem a sua ajuda.",
 ideas:["No plano gratuito do GitHub, o Pages publica a partir de repositórios públicos. Por isso, nada sigiloso pode estar no repositório.","O arquivo principal precisa se chamar index.html.","No teste com usuários, você observa e anota. Não explica nem defende o app."],
 steps:["Crie uma conta gratuita no github.com.","Crie um repositório público, por exemplo calculadora-orcamento.","Clique em Add file, depois em Upload files, envie o index.html e confirme em Commit changes.","Vá em Settings → Pages. Em Build and deployment, escolha Deploy from a branch, selecione a branch main e a pasta / (root), e clique em Save.","Espere alguns minutos e abra o endereço que aparece no topo da página Pages.","Teste com três pessoas usando o roteiro do pedido ao lado e anote onde cada uma travou."],
-case:"O app da Brilho Clean está neste mesmo repositório, na pasta construa-com-ia/exemplo. Publicado, ele vira um endereço que qualquer cliente abre no celular.",
+case:"O app da Brilho Clean está neste mesmo repositório, na pasta build-with-ai/example. Publicado, ele vira um endereço que qualquer cliente abre no celular.",
 prompts:[{h:"Pedido 8: roteiro de teste com usuários",t:"Escreva um roteiro de teste com usuários de 10 minutos para esta calculadora: três tarefas para a pessoa fazer sozinha, sem ajuda, e três perguntas abertas para o final.\n\nEvite perguntas que induzam a resposta, como \"você gostou?\", e inclua um espaço para eu anotar onde a pessoa travou em cada tarefa."}],
 miss:["Publicar sem rodar de novo os testes do encontro 4.","Explicar o app enquanto a pessoa testa.","Mudar tudo depois de uma única opinião."],
 out:"O app no ar, com o endereço para compartilhar, e as anotações de três testes reais.",
@@ -329,7 +329,7 @@ ex:{type:"sort",h:"Exercise: safe or risky?",task:"Sort each decision.",opts:["S
 intro:"GitHub Pages publishes an HTML file as a website, free, at an address like yourname.github.io/calculator. After it is live, the most important step is watching three people use it without your help.",
 ideas:["On GitHub's free plan, Pages publishes from public repositories, so nothing confidential can be in the repository.","The main file must be named index.html.","In user tests, you watch and take notes. You don't explain or defend the app."],
 steps:["Create a free account on github.com.","Create a public repository, for example quote-calculator.","Click Add file, then Upload files, upload index.html and confirm with Commit changes.","Go to Settings → Pages. Under Build and deployment, choose Deploy from a branch, select the main branch and the / (root) folder, and click Save.","Wait a few minutes and open the address shown at the top of the Pages screen.","Test with three people using the script from the request on the right, and note where each one got stuck."],
-case:"The Brilho Clean app lives in this same repository, in the construa-com-ia/exemplo folder. Once published, it becomes an address any customer can open on their phone.",
+case:"The Brilho Clean app lives in this same repository, in the build-with-ai/example folder. Once published, it becomes an address any customer can open on their phone.",
 prompts:[{h:"Request 8: user test script",t:"Write a 10-minute user test script for this calculator: three tasks for the person to do alone, without help, and three open questions for the end.\n\nAvoid leading questions such as \"did you like it?\", and include space for me to note where the person got stuck on each task."}],
 miss:["Going live without rerunning the tests from session 4.","Explaining the app while the person is testing it.","Changing everything after a single opinion."],
 out:"The app live, with an address to share, and notes from three real tests.",
@@ -393,7 +393,7 @@ ex:{type:"sort",h:"Ejercicio: ¿seguro o riesgoso?",task:"Clasifica cada decisi�
 intro:"GitHub Pages publica un archivo HTML como sitio web, sin costo, en una dirección como tunombre.github.io/calculadora. Después de publicar, lo más importante es observar a tres personas usándola sin tu ayuda.",
 ideas:["En el plan gratuito de GitHub, Pages publica desde repositorios públicos, así que nada confidencial puede estar en el repositorio.","El archivo principal debe llamarse index.html.","En la prueba con usuarios, observas y anotas. No explicas ni defiendes la app."],
 steps:["Crea una cuenta gratuita en github.com.","Crea un repositorio público, por ejemplo calculadora-presupuesto.","Haz clic en Add file y luego en Upload files, sube index.html y confirma con Commit changes.","Ve a Settings → Pages. En Build and deployment, elige Deploy from a branch, selecciona la rama main y la carpeta / (root), y haz clic en Save.","Espera unos minutos y abre la dirección que aparece arriba en la pantalla de Pages.","Prueba con tres personas usando el guion del pedido de al lado y anota dónde se trabó cada una."],
-case:"La app de Brilho Clean está en este mismo repositorio, en la carpeta construa-com-ia/exemplo. Publicada, se convierte en una dirección que cualquier cliente abre en su celular.",
+case:"La app de Brilho Clean está en este mismo repositorio, en la carpeta build-with-ai/example. Publicada, se convierte en una dirección que cualquier cliente abre en su celular.",
 prompts:[{h:"Pedido 8: guion de prueba con usuarios",t:"Escribe un guion de prueba con usuarios de 10 minutos para esta calculadora: tres tareas para que la persona haga sola, sin ayuda, y tres preguntas abiertas para el final.\n\nEvita preguntas que induzcan la respuesta, como \"¿te gustó?\", e incluye espacio para que yo anote dónde se trabó la persona en cada tarea."}],
 miss:["Publicar sin volver a ejecutar las pruebas de la sesión 4.","Explicar la app mientras la persona la prueba.","Cambiarlo todo después de una sola opinión."],
 out:"La app en línea, con una dirección para compartir, y las notas de tres pruebas reales.",
@@ -401,7 +401,7 @@ ex:{type:"sort",h:"Ejercicio: ¿buena pregunta para la prueba?",task:"Clasifica 
 fH:"Cómo se construyó la ruta",f1:"El marco de alfabetización en IA del Departamento de Trabajo de EE. UU. (TEN 07-25) trata lo básico como punto de partida y recomienda rutas para seguir aprendiendo, con práctica. Esta ruta es ese siguiente paso: cada sesión tiene un ejercicio y un entregable concreto. La sesión 5 se apoya en el NIST AI Risk Management Framework.",f2:"Material gratuito y abierto, sin venta de servicios. Las empresas, personas y teléfonos de los ejemplos son ficticios.",f3:"Elaborado por Cassio Gainett. Prototipo, versión preliminar."}
 };
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=store.get("cci-lang");if(!T[lang])lang="pt";
+let lang=store.get("cci-lang");if(!T[lang])lang="en";
 let cur=0,ans={},checked=false;
 const N=6;
 const $=id=>document.getElementById(id);
@@ -455,7 +455,7 @@ function render(){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
   renderTop(t);renderLesson(t);
 }
-function go(i,scroll){if(i!==cur){cur=i;ans={};checked=false;}render();if(scroll)$("aula").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+function go(i,scroll){if(i!==cur){cur=i;ans={};checked=false;}render();if(scroll)$("lesson").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 function setHash(i){const h="#e"+(i+1);if(location.hash===h)go(i,true);else location.hash=h;}
 window.addEventListener("hashchange",()=>{const i=fromHash();if(i!==null)go(i,true);});
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;store.set("cci-lang",lang);render();});
@@ -475,7 +475,7 @@ $("ex").addEventListener("click",e=>{
 $("prompts").addEventListener("click",async e=>{const b=e.target.closest("button[data-c]");if(!b)return;const t=T[lang];try{await navigator.clipboard.writeText(t.enc_[cur].prompts[+b.dataset.c].t);b.textContent=t.copied;setTimeout(()=>{b.textContent=t.copy},1800);}catch(err){}});
 const h0=fromHash();if(h0!==null)cur=h0;
 render();
-if(h0!==null)$("aula").scrollIntoView();
+if(h0!==null)$("lesson").scrollIntoView();
 }
 </script>
 </body>

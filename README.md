@@ -1,11 +1,13 @@
-# Practical AI for Small Business · IA Prática · IA Práctica
+# Practical AI for Small Business
 
-A free, trilingual (English, Spanish, Portuguese) learning track on AI for small businesses and the people who work in them, in two levels:
+A free, trilingual (English, Spanish, Portuguese) learning track on AI for small businesses and the people who work in them, in two levels. English is the primary language; every page switches to Spanish or Portuguese with one click.
+
+Start at [`index.html`](index.html), the home page of the track.
 
 | Level | Name | For | Format | Open |
 |---|---|---|---|---|
-| 1 | Practical AI (IA Prática) | Owners and teams at businesses with 5 to 50 people | 5 short modules + safe-use checklist | [`kit/index.html`](kit/index.html) |
-| 2 | Build with AI (Construa com IA) | People who don't code and want to build a simple app | 6 sessions, one guide project from idea to a live app | [`construa-com-ia/index.html`](construa-com-ia/index.html) |
+| 1 | Practical AI | Owners and teams at businesses with 5 to 50 people | 5 short modules + safe-use checklist | [`kit/index.html`](kit/index.html) |
+| 2 | Build with AI | People who don't code and want to build a simple app | 6 sessions, one guide project from idea to a live app | [`build-with-ai/index.html`](build-with-ai/index.html) |
 
 **Status:** prototype under review. PDF guides and videos will follow.
 
@@ -36,11 +38,11 @@ Six sessions of about 90 minutes. In every session, learners follow the build of
 | 5 | Security, data and costs | A reviewed app with a clear data-use line |
 | 6 | Go live and listen to users | The app live on GitHub Pages and notes from three user tests |
 
-Each session has key ideas, step-by-step instructions, ready-to-copy requests for any AI that writes code (such as Claude or ChatGPT), common mistakes and an interactive exercise. The finished guide app is in [`construa-com-ia/exemplo/`](construa-com-ia/exemplo/index.html): a single HTML file with no external libraries, no data storage and no API keys, built with AI from the same requests the course teaches. Its prices were checked against six hand-calculated test cases.
+Each session has key ideas, step-by-step instructions, ready-to-copy requests for any AI that writes code (such as Claude or ChatGPT), common mistakes and an interactive exercise. The finished guide app is in [`build-with-ai/example/`](build-with-ai/example/index.html): a single HTML file with no external libraries, no data storage and no API keys, built with AI from the same requests the course teaches. Its prices were checked against six hand-calculated test cases.
 
 ## How to use it
 
-- **Online:** open [`kit/index.html`](kit/index.html) or [`construa-com-ia/index.html`](construa-com-ia/index.html) in any browser. Each is a single file with no installation and no tracking; the language switch is at the top.
+- **Online:** open [`kit/index.html`](kit/index.html) or [`build-with-ai/index.html`](build-with-ai/index.html) in any browser. Each is a single file with no installation and no tracking; the language switch is at the top.
 - **In a class:** each level 1 module takes 15 to 20 minutes, and the full kit fits a 60 to 90 minute workshop. Level 2 runs as a series of six sessions of about 90 minutes.
 - **On paper:** print the checklist in the language your team uses.
 
@@ -57,11 +59,11 @@ All businesses, people and phone numbers in the exercises and examples are ficti
 
 ### Português
 
-Trilha gratuita de IA em português, inglês e espanhol, em dois níveis. Nível 1, IA Prática (`kit/index.html`): cinco módulos curtos com exercício prático e um checklist de uso seguro, para donos e equipes de pequenas empresas. Nível 2, Construa com IA (`construa-com-ia/index.html`): seis encontros em que quem não programa sai com um app simples, testado e publicado, acompanhando a construção de um app real de orçamento.
+Trilha gratuita de IA em português, inglês e espanhol, em dois níveis. Nível 1, IA Prática (`kit/index.html`): cinco módulos curtos com exercício prático e um checklist de uso seguro, para donos e equipes de pequenas empresas. Nível 2, Construa com IA (`build-with-ai/index.html`): seis encontros em que quem não programa sai com um app simples, testado e publicado, acompanhando a construção de um app real de orçamento.
 
 ### Español
 
-Ruta gratuita de IA en español, inglés y portugués, en dos niveles. Nivel 1, IA Práctica (`kit/index.html`): cinco módulos cortos con ejercicio práctico y una lista de uso seguro, para dueños y equipos de pequeñas empresas. Nivel 2, Construye con IA (`construa-com-ia/index.html`): seis sesiones en las que quien no programa termina con una app sencilla, probada y publicada, siguiendo la construcción de una app real de presupuestos.
+Ruta gratuita de IA en español, inglés y portugués, en dos niveles. Nivel 1, IA Práctica (`kit/index.html`): cinco módulos cortos con ejercicio práctico y una lista de uso seguro, para dueños y equipos de pequeñas empresas. Nivel 2, Construye con IA (`build-with-ai/index.html`): seis sesiones en las que quien no programa termina con una app sencilla, probada y publicada, siguiendo la construcción de una app real de presupuestos.
 
 ---
 

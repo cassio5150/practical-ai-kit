@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brilho Clean Quote</title>
 <style>
-/* Example app built in "Construa com IA". Brilho Clean is a fictional business. */
+/* Example app built in "Build with AI". Brilho Clean is a fictional business. */
 :root{color-scheme:light dark;--bg:light-dark(#f4fbfb,#0d1b1c);--card:light-dark(#ffffff,#152728);--ink:light-dark(#0c2a2b,#e6f4f3);--soft:light-dark(#4d6a6b,#9fbebd);--line:light-dark(#cfe4e3,#284445);--brand:light-dark(#0a6e6a,#4fd1c5);--brandInk:light-dark(#ffffff,#062423);--sun:#ffc93c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -87,11 +87,11 @@ const T={
 en:{h1:"Get your cleaning quote",sub:"Pick your options and see the price right away. Then send it to us on WhatsApp.",type:"Type of cleaning",beds:"Bedrooms",baths:"Bathrooms",extras:"Extras",freq:"How often",est:"Your estimate",note:"Final price confirmed after a quick chat.",
 types:{standard:"Standard",deep:"Deep",move:"Move-in / move-out"},extrasN:{oven:"Inside oven",fridge:"Inside fridge",windows:"Windows",laundry:"Laundry"},freqs:{once:"One time",monthly:"Monthly (5% off)",biweekly:"Every 2 weeks (10% off)",weekly:"Weekly (15% off)"},
 lineT:{standard:"Standard cleaning",deep:"Deep cleaning",move:"Move-in / move-out cleaning"},moveHint:"Move-in / move-out is a one-time service, so it has no frequency discount.",xbed:n=>`${n} extra bedroom${n>1?"s":""}`,xbath:n=>`${n} extra bathroom${n>1?"s":""}`,disc:"Discount",tot:"Total",wa:"Request on WhatsApp",copy:"Copy summary",copied:"Copied",
-msg:"Hi Brilho Clean! I'd like to book:",foot:"Brilho Clean is a fictional business, and this phone number is not real. Example app from the free course “Construa com IA”. Nothing you enter is saved."},
+msg:"Hi Brilho Clean! I'd like to book:",foot:"Brilho Clean is a fictional business, and this phone number is not real. Example app from the free course “Build with AI”. Nothing you enter is saved."},
 es:{h1:"Calcula tu presupuesto de limpieza",sub:"Elige tus opciones y ve el precio al instante. Luego envíanoslo por WhatsApp.",type:"Tipo de limpieza",beds:"Habitaciones",baths:"Baños",extras:"Extras",freq:"Frecuencia",est:"Tu presupuesto",note:"El precio final se confirma en una conversación rápida.",
 types:{standard:"Estándar",deep:"Profunda",move:"Mudanza"},extrasN:{oven:"Horno por dentro",fridge:"Refrigerador por dentro",windows:"Ventanas",laundry:"Lavandería"},freqs:{once:"Una vez",monthly:"Mensual (5% menos)",biweekly:"Cada 2 semanas (10% menos)",weekly:"Semanal (15% menos)"},
 lineT:{standard:"Limpieza estándar",deep:"Limpieza profunda",move:"Limpieza de mudanza"},moveHint:"La limpieza de mudanza es un servicio único, por eso no tiene descuento por frecuencia.",xbed:n=>`${n} habitación${n>1?"es":""} adicional${n>1?"es":""}`,xbath:n=>`${n} baño${n>1?"s":""} adicional${n>1?"es":""}`,disc:"Descuento",tot:"Total",wa:"Pedir por WhatsApp",copy:"Copiar resumen",copied:"Copiado",
-msg:"¡Hola, Brilho Clean! Quiero reservar:",foot:"Brilho Clean es una empresa ficticia y este teléfono no es real. App de ejemplo del curso gratuito “Construa com IA”. No se guarda nada de lo que escribes."},
+msg:"¡Hola, Brilho Clean! Quiero reservar:",foot:"Brilho Clean es una empresa ficticia y este teléfono no es real. App de ejemplo del curso gratuito “Construye con IA”. No se guarda nada de lo que escribes."},
 pt:{h1:"Faça seu orçamento de limpeza",sub:"Escolha as opções e veja o preço na hora. Depois envie para nós pelo WhatsApp.",type:"Tipo de limpeza",beds:"Quartos",baths:"Banheiros",extras:"Extras",freq:"Frequência",est:"Seu orçamento",note:"O preço final é confirmado numa conversa rápida.",
 types:{standard:"Padrão",deep:"Pesada",move:"Mudança"},extrasN:{oven:"Forno por dentro",fridge:"Geladeira por dentro",windows:"Janelas",laundry:"Lavanderia"},freqs:{once:"Uma vez",monthly:"Mensal (5% off)",biweekly:"Quinzenal (10% off)",weekly:"Semanal (15% off)"},
 lineT:{standard:"Limpeza padrão",deep:"Limpeza pesada",move:"Limpeza de mudança"},moveHint:"A limpeza de mudança é um serviço único, por isso não tem desconto de frequência.",xbed:n=>`${n} quarto${n>1?"s":""} extra${n>1?"s":""}`,xbath:n=>`${n} banheiro${n>1?"s":""} extra${n>1?"s":""}`,disc:"Desconto",tot:"Total",wa:"Pedir pelo WhatsApp",copy:"Copiar resumo",copied:"Copiado",

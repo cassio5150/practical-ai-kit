@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trilha IA Prática</title>
+<title>Practical AI Track</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -63,8 +63,8 @@ h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:700}
 <body>
 <header class="band top wrap">
   <div class="brand" data-k="brand"></div>
-  <div class="lang" role="group" aria-label="Idioma / Language">
-    <button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-l="en">EN</button><button data-l="es">ES</button><button data-l="pt">PT</button>
   </div>
 </header>
 
@@ -85,7 +85,7 @@ h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:700}
         <ul class="facts" id="f1"></ul>
         <span class="go" data-k="go1"></span>
       </a>
-      <a class="book two" href="construa-com-ia/index.html">
+      <a class="book two" href="build-with-ai/index.html">
         <div class="bh"><span class="lv" data-k="lv2"></span><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M18 16L6 28l12 12M38 16l12 12-12 12M32 10l-8 36" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="nm" data-k="n2"></div>
         <p data-k="d2"></p>
@@ -141,7 +141,7 @@ useH:"Tres formas de usarla",u1h:"Por tu cuenta",u1:"Avanza a tu ritmo, en la co
 fH:"Cómo se construyó la ruta",f1t:"El nivel 1 sigue las cinco áreas de contenido del AI Literacy Framework del Departamento de Trabajo de EE. UU. (TEN 07-25). La lista sigue las cuatro funciones del NIST AI Risk Management Framework. El nivel 2 es el paso siguiente, con práctica y un entregable en cada sesión.",f2t:"Material gratuito y abierto, sin venta de servicios. Libre para usar y adaptar con crédito (CC BY 4.0). Las empresas y personas de los ejemplos son ficticias.",f3t:"Elaborado por Cassio Gainett."}
 };
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=store.get("kit-lang");if(!T[lang])lang="pt";
+let lang=store.get("kit-lang");if(!T[lang])lang="en";
 function render(){
   const t=T[lang];
   document.documentElement.lang={pt:"pt-BR",en:"en",es:"es"}[lang];
