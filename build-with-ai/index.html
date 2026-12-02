@@ -8,474 +8,301 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning, hands-on workshop for people who don't code
-   IDEA the same field kit as level 1: six workshop booklets and a working app on the bench
-   PICTURE the six booklets in a row, then the finished app running inside a phone
-   COLOUR white ground, black ink, concrete planes, safety yellow on the open booklet only
+/* VOICE hands-on workshop for people who already use AI and want to build
+   IDEA the same field kit, level 2: eight workshop booklets and a working app on the bench
+   PICTURE home: the eight booklets with progress, then the finished app running in a phone; session: a numbered rail of stops beside the open page
+   COLOUR white ground, black ink, concrete planes, safety yellow on the current booklet or stop only
    TYPE Hanken Grotesk 500 display + Hanken Grotesk text
-   LAYOUT title and lead across the top, booklets beneath; lesson in two columns with the exercise beside it */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55554f,#b4b4ad);--plane:light-dark(#d8d8d4,#2d2d2b);--line:light-dark(#c9c9c4,#3a3a37);--yel:#ffe600;--ok:light-dark(#1d6b35,#7fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+   LAYOUT home: title and lead on top, booklets beneath; module: rail left, page right; phone: progress bar on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55554f,#b4b4ad);--plane:light-dark(#d8d8d4,#2d2d2b);--tint:light-dark(#ecece9,#262624);--line:light-dark(#c9c9c4,#3a3a37);--yel:#ffe600;--ok:light-dark(#1d6b35,#7fd39a);--bad:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
 a{color:inherit}
-button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;padding-bottom:0}
-.brand{font-weight:700;font-size:15px}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
+[hidden]{display:none!important}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:15px;text-decoration:none}
+.brand span{font-weight:400;color:var(--soft)}
 .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:none;color:var(--ink);min-width:48px;min-height:44px;padding:0 14px;font-weight:500}
+.lang button{border:0;background:none;min-width:48px;min-height:40px;font-weight:500}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-h1{font-weight:500;font-size:clamp(34px,5.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:14ch}
-h2{font-weight:500;font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-h3{font-size:20px;line-height:1.2;margin:0 0 8px;font-weight:700}
-h4{font-size:15px;margin:24px 0 8px;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font-weight:500;font-size:clamp(34px,5.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:16ch}
+h2{font-weight:500;font-size:clamp(26px,3.6vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 4px;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
 .lead{font-size:17px;max-width:60ch;margin:0 0 18px}
 .note{font-size:13px;color:var(--soft);margin:0}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;background:none;color:var(--ink)}
 .btn.main{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:34px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.35;cursor:default}
-.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
-.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-top:28px}
-.book{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:16px;background:var(--plane);border-radius:4px 10px 10px 4px;text-decoration:none;color:var(--ink);box-shadow:inset 6px 0 0 color-mix(in srgb,var(--ink) 14%,transparent);transition:transform .2s}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:28px}
+.book{display:flex;flex-direction:column;gap:10px;min-height:250px;padding:18px;background:var(--plane);border-radius:4px 10px 10px 4px;text-decoration:none;color:var(--ink);box-shadow:inset 6px 0 0 color-mix(in srgb,var(--ink) 14%,transparent);transition:transform .2s}
 .book:hover{transform:translateY(-4px)}
 .book svg{width:48px;height:48px}
-.book .nm{font-size:18px;line-height:1.15;font-weight:700}
-.book .dur{font-size:13px;color:var(--soft);margin-top:6px}
+.book .num{font-size:13px;font-weight:700}
+.book .nm{font-size:20px;line-height:1.15;font-weight:700}
+.book p{margin:0;font-size:15px}
+.book .pg{margin-top:auto;font-size:13px}
+.book .mini{height:6px;border-radius:999px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden;margin-bottom:6px}
+.book .mini div{height:100%;background:currentColor}
 .book.on{background:var(--yel);color:#111}
-.book.on .dur{color:#3d3d00}
+.plane{background:var(--tint)}
 .proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-.phone{justify-self:center;width:min(340px,100%);aspect-ratio:9/17;border:10px solid #111;border-radius:36px;overflow:hidden;background:#111;box-shadow:0 0 0 1.5px var(--line)}
+.phone{justify-self:center;width:min(340px,100%);aspect-ratio:9/17;border:10px solid #111;border-radius:36px;overflow:hidden;background:#111}
 .phone iframe{width:100%;height:100%;border:0;background:#fff}
-.flow{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
-.flow li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
-.flow b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--plane);font-weight:700}
-.mods{border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
-.row p{margin:0;color:var(--soft)}
-.row h3 a{text-decoration-thickness:1px;text-underline-offset:4px}
-.lbl{font-size:13px;color:var(--soft)}
-.plane{background:var(--plane)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px}
-.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:500}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.lesson{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
-.side{display:grid;gap:16px}
-.meta{font-size:13px;color:var(--soft);margin:0 0 12px}
-.goal{font-size:18px;font-weight:500;margin:0 0 10px}
-.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.rules li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
-.rules i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;font-weight:700}
-ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}
-ul.miss{margin:0;padding-left:20px;display:grid;gap:6px}
-.case{background:var(--bg);border-left:6px solid var(--yel);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:18px}
-.case b{display:block;font-size:13px}
-.pr{background:var(--bg);border-radius:10px;padding:14px;margin-bottom:12px}
-.pr .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-weight:700;font-size:15px}
-.pr pre{margin:0;white-space:pre-wrap;font:15px/1.55 "Hanken Grotesk",system-ui,sans-serif}
-.tbl{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg);border-radius:10px}
-td{padding:8px 12px;border-bottom:1px solid var(--line)}
-td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.out{background:var(--ink);color:var(--bg);border-radius:12px;padding:16px 18px}
-.out b{display:block;font-size:13px;opacity:.8;font-weight:500}
-.ex{background:var(--bg);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.policy{border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
-.policy b{display:block;font-size:13px;color:var(--soft);font-weight:500;margin-bottom:2px}
-.ask{font-size:13px;color:var(--soft);font-weight:500}
-.opts{display:flex;flex-direction:column;gap:8px}
-.opt{text-align:left;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:10px 12px;font-size:15px;min-height:44px}
-.opt[aria-pressed=true],.seg button[aria-pressed=true]{border-color:var(--ink);background:color-mix(in srgb,var(--yel) 40%,transparent)}
-.good{border-color:var(--ok)!important}
-.bad{border-color:var(--bad)!important}
-.why{display:block;font-size:13px;margin-top:4px}
-.why.g{color:var(--ok)}.why.b{color:var(--bad)}
-.it{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
-.it p{margin:0 0 8px;font-size:15px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font-size:15px}
-.result{font-weight:700;min-height:1.5em;margin:0}
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.flow{list-style:none;margin:18px 0 20px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.flow li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.flow b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--plane);font-size:13px}
+pre.code{margin:18px 0;padding:14px 16px;background:#111;color:#f1f1ee;border-radius:10px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:760px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:20px}
+.grp h3{border-bottom:2px solid var(--ink);padding-bottom:6px}
+.grp .fn{font-weight:400;color:var(--soft);font-size:15px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{position:absolute;opacity:0}
+.ck span{flex:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;margin-top:1px}
+.ck input:checked+span{background:var(--yel);border-color:#111}
+.ck input:checked+span::after{content:"";width:8px;height:14px;border:solid #111;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:8px}
+.bar{flex:1 1 200px;height:8px;background:var(--plane);border-radius:999px;overflow:hidden}
+.bar div{height:100%;background:var(--ink);width:0;transition:width .3s}
+.count{font-weight:700;white-space:nowrap}
 .foot{background:#111;color:#f1f1ee}
 .foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
 .foot p{margin:0 0 10px;color:#c9c9c4}
 .foot a{color:var(--yel)}
-@media(max-width:1100px){.shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.book{flex:0 0 180px;scroll-snap-align:start}}
-@media(max-width:900px){.hero,.lesson,.proj,.foot .cols{grid-template-columns:minmax(0,1fr)}.side{position:static}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .lbl.o{grid-column:1/-1}}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:8px}.book{flex-basis:160px}}
-@media(prefers-reduced-motion:reduce){.book{transition:none}}
+/* module view */
+.shell{max-width:1180px;margin:0 auto;padding:28px max(5vw,16px) 56px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start;font-size:17px;line-height:1.6}
+.rail{position:sticky;top:20px}
+.back{display:inline-block;font-size:14px;margin-bottom:14px;text-underline-offset:4px}
+.rail .mnum{font-size:13px;font-weight:700;margin:0}
+.rail .mt{font-size:26px;font-weight:500;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.rail .meta{font-size:13px;color:var(--soft);margin:0 0 18px}
+.rail .bar{margin-bottom:6px;flex:none}
+.rail .cnt{font-size:13px;color:var(--soft);margin:0 0 20px}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.stops button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:8px;font-size:15px}
+.stops i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font-style:normal;font-size:13px;font-weight:700}
+.stops .done i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stops .cur{background:var(--tint);font-weight:700}
+.stops .cur i{background:var(--yel);color:#111;border-color:#111}
+.page p{max-width:66ch;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.card{background:var(--tint);border-radius:12px;padding:16px}
+.card p{margin:0;font-size:16px}
+.card .ex{margin-top:8px;font-size:15px;color:var(--soft)}
+.call{border-left:6px solid var(--yel);background:var(--tint);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;max-width:66ch}
+.call p{margin:0}
+.scroll{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:500}
+td:first-child{font-weight:700}
+.q{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;max-width:720px}
+.q>p{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:none;border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.why{margin:10px 0 0;font-size:15px}
+.why.g{color:var(--ok)}.why.b{color:var(--bad)}
+.act{background:var(--tint);border-radius:12px;padding:16px;margin:16px 0;max-width:720px}
+.act .ph{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.act pre{margin:0 0 10px;white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+.act p{margin:0;font-size:15px}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.score{font-weight:700;font-size:19px;margin:18px 0 0}
+ul.take{padding-left:20px;max-width:66ch;margin:0}
+ul.take li{margin-bottom:8px}
+dl{max-width:66ch;margin:0}
+dt{font-weight:700;margin-top:10px}
+dd{margin:0}
+@media(max-width:1100px){.shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.book{flex:0 0 210px;scroll-snap-align:start}}
+@media(max-width:860px){.hero,.foot .cols,.proj,.flow{grid-template-columns:minmax(0,1fr)}.shell{grid-template-columns:minmax(0,1fr);gap:8px}.rail{position:static}.stops{display:none}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.book,.bar div{transition:none}}
 </style>
 </head>
 <body>
-<header class="band top wrap">
-  <div class="brand" data-k="brand"></div>
-  <div class="lang" role="group" aria-label="Language">
-    <button data-l="en">EN</button><button data-l="es">ES</button><button data-l="pt">PT</button>
-  </div>
+<header class="top">
+  <a class="brand" href="../index.html"><span id="homeName"></span></a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="pt">PT</button></div>
 </header>
 
-<section class="band" style="padding-top:28px">
-  <div class="wrap">
-    <div class="hero">
-      <h1 data-k="title"></h1>
-      <div>
-        <p class="lead" data-k="lead"></p>
-        <div class="btns"><a class="btn main" href="#e1" data-k="cta1"></a><a class="btn" href="#project" data-k="cta2"></a></div>
-        <p class="note" data-k="proto"></p>
-      </div>
-    </div>
-    <div class="shelf" id="shelf"></div>
-  </div>
-</section>
-
-<section class="band plane" id="project">
-  <div class="wrap proj">
-    <div>
-      <h2 data-k="projH"></h2>
-      <p class="lead" data-k="projP"></p>
-      <ol class="flow" id="flow"></ol>
-      <div class="btns" style="margin-top:20px"><a class="btn main" href="example/index.html" target="_blank" rel="noopener" data-k="openApp"></a></div>
-    </div>
-    <div class="phone"><iframe src="example/index.html" title="Brilho Clean" loading="lazy"></iframe></div>
-  </div>
-</section>
-
-<section class="band" id="sessions">
-  <div class="wrap">
-    <h2 data-k="modsH"></h2>
-    <div class="mods" id="mods"></div>
-  </div>
-</section>
-
-<section class="band plane" id="lesson">
-  <div class="wrap">
-    <div class="tabs" id="tabs" role="group"></div>
-    <div class="lesson">
-      <div>
-        <h2 id="lesTitle"></h2>
-        <p class="meta" id="lesMeta"></p>
-        <p class="goal" id="lesGoal"></p>
-        <p id="lesIntro" style="margin:0 0 6px"></p>
-        <h4 id="lIdeas"></h4>
-        <ol class="rules" id="ideas"></ol>
-        <h4 id="lSteps"></h4>
-        <ol class="steps" id="steps"></ol>
-        <div class="case" id="case"></div>
-        <div id="tableWrap"></div>
-        <h4 id="lMiss"></h4>
-        <ul class="miss" id="miss"></ul>
-      </div>
-      <div class="side">
+<div id="home">
+  <section class="band">
+    <div class="wrap">
+      <div class="hero">
+        <h1 data-u="title"></h1>
         <div>
-          <h4 id="lPrompts" style="margin-top:0"></h4>
-          <div id="prompts"></div>
+          <p class="lead" data-u="lead"></p>
+          <div class="btns"><a class="btn main" href="#s1" id="startBtn"></a><a class="btn" href="#project" data-u="projBtn"></a></div>
+          <p class="note" data-u="proto"></p>
         </div>
-        <div class="ex" id="ex" aria-live="polite"></div>
-        <div class="out" id="out"></div>
       </div>
+      <div class="shelf" id="shelf"></div>
     </div>
-    <div class="pager"><button class="btn" id="prev"></button><button class="btn main" id="next"></button></div>
-  </div>
-</section>
+  </section>
+  <section class="band plane" id="project">
+    <div class="wrap proj">
+      <div>
+        <h2 data-u="projH"></h2>
+        <p class="lead" data-u="projP"></p>
+        <ol class="flow" id="flow"></ol>
+        <div class="btns"><a class="btn main" href="example/index.html" target="_blank" rel="noopener" data-u="openApp"></a><a class="btn" href="example/v1/index.html" target="_blank" rel="noopener" data-u="openV1"></a><a class="btn" href="https://github.com/cassio5150/practical-ai-kit/blob/main/build-with-ai/example/backend/Code.gs" data-u="openCode"></a></div>
+      </div>
+      <div class="phone"><iframe src="example/index.html" title="Brilho Clean"></iframe></div>
+    </div>
+  </section>
+  <footer class="band foot">
+    <div class="wrap cols">
+      <div>
+        <h3 data-u="fH"></h3>
+        <p data-u="f1"></p>
+        <p><a href="https://www.dol.gov/agencies/eta/advisories/ten-07-25">DOL AI Literacy Framework (TEN 07-25)</a> · <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a> · <a href="https://docs.github.com/en/pages/quickstart">GitHub Pages quickstart</a> · <a href="https://developers.google.com/apps-script/guides/web">Apps Script web apps</a></p>
+      </div>
+      <div><p data-u="f2"></p><p data-u="f3"></p></div>
+    </div>
+  </footer>
+</div>
 
-<footer class="band foot">
-  <div class="wrap cols">
-    <div>
-      <h3 data-k="fH"></h3>
-      <p data-k="f1"></p>
-      <p><a href="https://www.dol.gov/agencies/eta/advisories/ten-07-25">DOL AI Literacy Framework (TEN 07-25)</a> · <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a> · <a href="https://docs.github.com/en/pages/quickstart">GitHub Pages quickstart</a></p>
-    </div>
-    <div>
-      <p data-k="f2"></p>
-      <p data-k="f3"></p>
-    </div>
+<div id="mod" hidden>
+  <div class="shell">
+    <aside class="rail">
+      <a class="back" href="#" id="back"></a>
+      <p class="mnum" id="mNum"></p>
+      <p class="mt" id="mTitle"></p>
+      <p class="meta" id="mMeta"></p>
+      <div class="bar"><div id="fill"></div></div>
+      <p class="cnt" id="cnt"></p>
+      <ol class="stops" id="stops"></ol>
+    </aside>
+    <main>
+      <div class="page" id="page"></div>
+      <div class="pager"><button class="btn" id="prev"></button><button class="btn main" id="next"></button></div>
+    </main>
   </div>
-</footer>
+</div>
 
+<script>window.KIT={};</script>
+<script src="content/en.js"></script>
+<script src="content/es.js"></script>
+<script src="content/pt.js"></script>
 <script>
 {
+const sv=d=>'<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 const icons=[
- '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path d="M28 6a14 14 0 0 1 8 25v7H20v-7a14 14 0 0 1 8-25z"/><path d="M21 44h14M23 50h10" stroke-linecap="round"/></svg>',
- '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="6" width="40" height="44" rx="4"/><path d="M16 18h24M16 28h14M16 38h20" stroke-linecap="round"/></svg>',
- '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 16L6 28l12 12M38 16l12 12-12 12M32 10l-8 36" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6h16M24 6v14L10 44a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L32 20V6" stroke-linejoin="round"/><path d="M17 34h22"/></svg>',
- '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="24" width="36" height="26" rx="4"/><path d="M18 24v-6a10 10 0 0 1 20 0v6"/><circle cx="28" cy="37" r="3"/></svg>',
- '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><circle cx="28" cy="28" r="22"/><path d="M6 28h44M28 6c7 7 7 37 0 44M28 6c-7 7-7 37 0 44"/></svg>'
+ sv('<rect x="10" y="6" width="36" height="44" rx="4"/><path d="M18 18h20M18 28h20M18 38h12"/>'),
+ sv('<path d="M18 16L6 28l12 12M38 16l12 12-12 12M32 10l-8 36"/>'),
+ sv('<path d="M8 44l18-18M30 10l16 16-8 8-16-16zM22 18l-6 6"/>'),
+ sv('<circle cx="14" cy="12" r="6"/><circle cx="14" cy="44" r="6"/><circle cx="42" cy="28" r="6"/><path d="M14 18v20M14 28h12a10 10 0 0 0 10-6"/>'),
+ sv('<path d="M20 6h16M24 6v14L10 44a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L32 20V6M17 34h22"/>'),
+ sv('<ellipse cx="28" cy="12" rx="18" ry="7"/><path d="M10 12v32c0 4 8 7 18 7s18-3 18-7V12M10 28c0 4 8 7 18 7s18-3 18-7"/>'),
+ sv('<rect x="10" y="24" width="36" height="26" rx="4"/><path d="M18 24v-6a10 10 0 0 1 20 0v6"/><circle cx="28" cy="37" r="3"/>'),
+ sv('<circle cx="28" cy="28" r="22"/><path d="M6 28h44M28 6c7 7 7 37 0 44M28 6c-7 7-7 37 0 44"/>')
 ];
-const T={
-pt:{brand:"Construa com IA · nível 2",title:"Construa com IA",lead:"Uma trilha gratuita de seis encontros para quem não programa: você parte de uma ideia e termina com um app simples, testado e publicado na internet, usando IA e ferramentas gratuitas.",cta1:"Começar pelo encontro 1",cta2:"Ver o projeto-guia",proto:"Nível 2 da trilha. Pré-requisito: kit IA Prática (nível 1). Protótipo em revisão.",
-projH:"O projeto-guia: um app de orçamento de verdade",projP:"Em cada encontro, você acompanha a construção do mesmo app: a calculadora de orçamento da Brilho Clean, uma empresa de limpeza fictícia de Orlando. O cliente escolhe as opções, vê o preço na hora e manda o pedido pelo WhatsApp. O app ao lado foi construído com IA a partir dos mesmos pedidos que você vai usar, e está funcionando: pode testar.",openApp:"Abrir o app em tela cheia",
-flow:["Uma frase do problema","Esboço da tela e tabela de preços","Primeira versão funcionando","Oito casos de teste passando","Revisão de segurança feita","App no ar e testado com 3 pessoas"],
-modsH:"Seis encontros, um projeto do começo ao fim",outL:"Você sai com",enc:"Encontro",fmt:"cerca de 90 min",
-lIdeas:"Ideias-chave",lSteps:"Passo a passo",lPrompts:"Pedidos para copiar na IA",lMiss:"Erros comuns",caseL:"No projeto-guia",copy:"Copiar",copied:"Copiado",prev:"Anterior",next:"Próximo",checkB:"Conferir",againB:"Tentar de novo",res:(h,n)=>h===n?`Você acertou ${h} de ${n}. Perfeito.`:`Você acertou ${h} de ${n}. Veja as explicações.`,
-enc_:[
-{n:"Da ideia ao problema",s:"Ideia",goal:"Transformar uma ideia solta num problema claro, de uma pessoa real, que a primeira versão resolve.",
-intro:"Quase todo projeto que trava começou grande demais. Antes de abrir qualquer ferramenta, escreva quem tem o problema, o que acontece hoje e quanto isso custa em tempo ou dinheiro.",
-ideas:["Um problema de verdade tem dono, frequência e custo: quem sofre, quantas vezes e quanto perde.","A primeira versão resolve uma coisa só, e bem.","Converse com quem tem o problema antes de construir. Dez minutos de conversa poupam dias de trabalho."],
-steps:["Escreva a sua ideia em uma linha, do jeito que vier.","Responda: quem vai usar, o que essa pessoa faz hoje sem a ferramenta e quanto tempo perde.","Cole o pedido ao lado numa IA e responda a todas as perguntas que ela fizer.","Feche numa frase: quem perde, quanto perde, por quê, e o que a primeira versão vai resolver."],
-case:"A dona da Brilho Clean, empresa fictícia com 4 funcionárias, perde cerca de uma hora por dia montando orçamentos à mão pelo WhatsApp. Frase do problema: \"Clientes esperam horas por um orçamento simples; a primeira versão deixa o próprio cliente calcular o preço e mandar o pedido pronto.\"",
-prompts:[{h:"Pedido 1: definir o problema",t:"Quero criar uma ferramenta simples para uma empresa de limpeza com 4 funcionárias em Orlando. Hoje a dona perde cerca de uma hora por dia montando orçamentos à mão pelo WhatsApp.\n\nFaça 5 perguntas, uma de cada vez, para me ajudar a definir o problema exato, quem vai usar a ferramenta e o que a primeira versão precisa ter. Não escreva código."}],
-miss:["Começar pela tecnologia (\"quero um app com IA\") em vez do problema.","Querer atender todo mundo na primeira versão.","Pular a conversa com quem tem o problema."],
-out:"Uma frase do problema e a lista do que entra na primeira versão.",
-ex:{type:"sort",h:"Exercício: problema claro ou vago?",task:"Classifique cada frase.",opts:["Claro","Vago"],items:[{t:"Quero um app com IA para pequenas empresas.",a:1,w:"Vago: não diz quem, qual problema nem quanto custa."},{t:"A dona da Brilho Clean gasta uma hora por dia montando orçamentos pelo WhatsApp.",a:0,w:"Claro: tem quem, o quê e quanto."},{t:"Clientes da padaria não sabem se o bolo sob encomenda fica pronto a tempo para a festa.",a:0,w:"Claro: dá para imaginar a primeira versão."},{t:"Quero melhorar o atendimento.",a:1,w:"Vago: melhorar como, para quem, medido como?"}]}},
-{n:"Desenhar antes de construir",s:"Desenhar",goal:"Decidir telas, campos e regras no papel antes de pedir qualquer código.",
-intro:"A IA constrói exatamente o que você descreve. Se a descrição é vaga, o resultado também é. Um esboço em papel e uma tabela de regras valem mais do que qualquer pedido bem escrito.",
-ideas:["Desenhe a tela à mão: o que a pessoa vê, o que preenche e o que acontece quando clica.","Escreva as regras do negócio numa tabela, com números. A IA não deve inventar preços.","Separe o que é da versão 1 e o que fica para depois."],
-steps:["Desenhe a tela principal numa folha, com cada campo e botão.","Monte a tabela de regras com quem conhece o negócio e peça que ela aprove.","Cole o pedido ao lado para a IA organizar tudo numa especificação curta.","Corte o que não for essencial para a versão 1."],
-case:"A tabela de preços abaixo foi definida com a dona da Brilho Clean antes de qualquer código. A versão 1 tem uma tela só; login, agenda e pagamento ficaram para depois.",
-table:[["Limpeza padrão","$90"],["Limpeza pesada","$150"],["Limpeza de mudança","$200"],["Cada quarto além do primeiro","+$25"],["Cada banheiro além do primeiro","+$20"],["Forno / geladeira / janelas / lavanderia","$35 / $30 / $40 / $25"],["Desconto mensal / quinzenal / semanal","5% / 10% / 15%"],["Desconto na limpeza de mudança","não tem"]],tableH:"Regras de preço (fictícias)",
-prompts:[{h:"Pedido 2: especificação da versão 1",t:"Com base no problema que definimos, descreva a primeira versão da calculadora de orçamento em no máximo 10 itens: o que aparece na tela, os campos que o cliente preenche, as regras de preço e o que o resultado mostra.\n\nUse exatamente esta tabela de preços: padrão $90, pesada $150, mudança $200; +$25 por quarto e +$20 por banheiro além do primeiro; forno $35, geladeira $30, janelas $40, lavanderia $25; desconto de 5% mensal, 10% quinzenal e 15% semanal, que não vale para mudança.\n\nDepois, liste o que deve ficar para a versão 2. Não escreva código ainda."}],
-miss:["Pedir o app sem ter as regras e aceitar números inventados pela IA.","Colocar login, pagamento e painel de administração na versão 1.","Desenhar só na cabeça."],
-out:"Um esboço da tela e uma tabela de regras aprovada por quem conhece o negócio.",
-ex:{type:"pick",h:"Exercício: qual é a versão 1 certa?",task:"Escolha uma.",opts:[{t:"A. Calculadora com login de clientes, pagamento online, agenda das funcionárias e painel com relatórios.",ok:0,w:"Grande demais: cada parte dessas é um projeto. A versão 1 resolve só o orçamento."},{t:"B. Calculadora em uma tela: o cliente escolhe o tipo de limpeza, quartos, banheiros e extras, vê o total e envia pelo WhatsApp.",ok:1,w:"Certo: resolve o problema principal e dá para construir e testar em poucos dias."}]}},
-{n:"Construir com IA",s:"Construir",goal:"Gerar a primeira versão funcionando e melhorar em passos pequenos.",
-intro:"Com o desenho e as regras prontos, o pedido de construção fica preciso. Peça um único arquivo HTML: ele abre em qualquer navegador, não precisa instalar nada e é fácil de publicar.",
-ideas:["Um pedido completo diz o que é, os campos, as regras com números, o comportamento e o visual.","Depois, uma correção por vez: o que aconteceu e o que deveria acontecer.","Guarde cada versão que funciona antes de pedir a próxima mudança."],
-steps:["Cole o pedido de construção numa IA que escreve código, como Claude ou ChatGPT.","Copie o código da resposta para um arquivo de texto chamado index.html e abra-o no navegador.","Teste com um caso que você sabe calcular de cabeça.","Peça uma correção por vez, usando o pedido de ajuste como modelo.","A cada versão que funciona, salve uma cópia: index-v1.html, index-v2.html, e assim por diante."],
-case:"A primeira versão já calculava certo, mas permitia desconto semanal na limpeza de mudança. O pedido de ajuste corrigiu só isso, e o resto ficou igual.",
-prompts:[{h:"Pedido 3: construir a versão 1",t:"Crie um único arquivo HTML, com CSS e JavaScript dentro dele e sem bibliotecas externas, para a calculadora de orçamento da Brilho Clean, uma empresa de limpeza fictícia de Orlando.\n\nCampos: tipo de limpeza (padrão, pesada, mudança), número de quartos (1 a 6), número de banheiros (1 a 5), extras (forno, geladeira, janelas, lavanderia) e frequência (uma vez, mensal, quinzenal, semanal).\n\nRegras de preço: padrão $90, pesada $150, mudança $200; +$25 por quarto e +$20 por banheiro além do primeiro; forno $35, geladeira $30, janelas $40, lavanderia $25; desconto de 5% mensal, 10% quinzenal e 15% semanal sobre o total.\n\nMostre cada item e o total, atualizando na hora quando qualquer campo mudar. Inclua um botão \"Pedir pelo WhatsApp\" que abre uma mensagem pronta com o resumo para o número +1 407 555 0100. Não guarde nenhum dado.\n\nVisual limpo, letras grandes e botões fáceis de tocar no celular. Textos em inglês, espanhol e português, com um botão para trocar o idioma."},{h:"Pedido 4: um ajuste de cada vez",t:"Está funcionando, mas a limpeza de mudança é um serviço único: quando ela for escolhida, a frequência deve ficar travada em \"uma vez\", sem desconto, com uma frase curta explicando por quê.\n\nCorrija só isso, não mude mais nada, e me diga em uma frase o que você alterou."}],
-miss:["Pedir \"melhora tudo\" e perder o que já funcionava.","Colar de volta só um pedaço do código e quebrar o arquivo.","Aceitar a primeira versão sem conferir a conta."],
-out:"A primeira versão funcionando no seu navegador e salva em cópias.",
-ex:{type:"sort",h:"Exercício: bom pedido de ajuste?",task:"Classifique cada pedido.",opts:["Bom pedido","Pedido ruim"],items:[{t:"Faz ficar mais bonito e melhor.",a:1,w:"Ruim: não diz o que mudar, e a IA pode refazer tudo."},{t:"O total não muda quando troco o número de banheiros. Deveria somar $20 por banheiro além do primeiro. Corrija só isso.",a:0,w:"Bom: diz o que acontece, o que deveria acontecer e limita a mudança."},{t:"Aumente o texto dos botões para 18px e não mude mais nada.",a:0,w:"Bom: específico e limitado."},{t:"Refaz o app inteiro com outra tecnologia.",a:1,w:"Ruim: você perde tudo o que já foi testado."}]}},
-{n:"Testar e corrigir",s:"Testar",goal:"Provar que o app faz a conta certa antes de alguém depender dele.",
-intro:"Um app que erra o preço é pior do que não ter app. Teste com casos calculados à mão, inclusive os extremos, e anote o resultado de cada um.",
-ideas:["Um caso de teste é uma entrada com o resultado esperado calculado antes, à mão.","Teste o caso comum, o mínimo, o máximo e cada regra especial.","Quando algo falhar, descreva o erro exatamente e peça a explicação antes da correção."],
-steps:["Peça a tabela de casos de teste com o pedido ao lado.","Confira à mão pelo menos três resultados esperados. A IA também erra conta.","Rode cada caso no app e marque se passou ou falhou.","Para cada falha, use o pedido de correção.","Depois de cada correção, rode todos os testes de novo."],
-case:"Os 6 casos abaixo foram conferidos à mão e passam no app pronto. Exemplo: limpeza pesada, 6 quartos, 5 banheiros, todos os extras, semanal = $150 + $125 + $80 + $130 = $485, menos 15% = $412.25.",
-table:[["Padrão, 1 quarto, 1 banheiro, quinzenal","$81.00"],["Mudança, 1 quarto, 1 banheiro, semanal","$200.00"],["Pesada, 2 quartos, 1 banheiro, janelas, uma vez","$215.00"],["Padrão, 3 quartos, 2 banheiros, forno, semanal","$165.75"],["Padrão, 4 quartos, 2 banheiros, geladeira, mensal","$204.25"],["Pesada, 6 quartos, 5 banheiros, todos os extras, semanal","$412.25"]],tableH:"Casos de teste do projeto-guia",
-prompts:[{h:"Pedido 5: casos de teste",t:"Monte uma tabela com 8 casos de teste para esta calculadora: as entradas de cada caso e o total esperado, calculado passo a passo. Inclua o caso mínimo, o máximo, a limpeza de mudança com frequência semanal e um caso com todos os extras."},{h:"Pedido 6: corrigir uma falha",t:"No caso 6 (limpeza pesada, 6 quartos, 5 banheiros, todos os extras, semanal) o app mostra $391.00, mas o esperado é $412.25.\n\nExplique em linguagem simples por que isso acontece e corrija só esse problema, sem mudar mais nada."}],
-miss:["Testar só o caso comum.","Confiar no resultado esperado da IA sem conferir à mão.","Corrigir um erro e não testar de novo o que já funcionava."],
-out:"Uma tabela de testes com todos os casos passando.",
-ex:{type:"spot",h:"Exercício: encontre os resultados errados",task:"Estes são resultados que uma versão do app mostrou. Compare com as regras e toque nos que estão errados.",polH:"Regras de preço",pol:"Padrão $90, pesada $150, mudança $200. +$25 por quarto e +$20 por banheiro além do primeiro. Forno $35, geladeira $30, janelas $40. Desconto: mensal 5%, quinzenal 10%, semanal 15%; não vale para mudança.",ask:"Resultados mostrados pelo app",items:[{t:"Padrão, 1 quarto, 1 banheiro, quinzenal: $81.00",bad:0,w:"Certo: $90 com 10% de desconto."},{t:"Mudança, 1 quarto, 1 banheiro, semanal: $170.00",bad:1,w:"Errado: mudança não tem desconto. O certo é $200.00."},{t:"Pesada, 2 quartos, 1 banheiro, janelas, uma vez: $215.00",bad:0,w:"Certo: $150 + $25 + $40."},{t:"Padrão, 4 quartos, 2 banheiros, geladeira, mensal: $215.00",bad:1,w:"Errado: faltou o desconto de 5%. O certo é $204.25."}]}},
-{n:"Segurança, dados e custos",s:"Segurança",goal:"Publicar sem expor dados de clientes, senhas ou a sua conta a gastos inesperados.",
-intro:"É aqui que projetos feitos com IA mais dão errado. Um arquivo HTML publicado pode ser lido por qualquer pessoa, inclusive tudo o que estiver escrito no código.",
-ideas:["Tudo o que está no HTML é público. Chave de API, senha ou token nunca vão no código que roda no navegador.","Se o app usar uma API de IA, a chave fica num servidor, e a conta tem limite de gasto configurado.","Não guarde dados de clientes se não precisar. Dado que não existe não vaza."],
-steps:["Peça a revisão de segurança com o pedido ao lado.","Procure no arquivo pelas palavras key, token, password e secret.","Use só dados fictícios nos testes.","Se usar alguma API paga, configure um limite mensal de gasto antes de publicar.","Escreva em uma linha, no rodapé do app, o que ele faz com os dados de quem usa."],
-case:"A calculadora da Brilho Clean não guarda nada e não usa nenhuma chave: o resumo vai direto pelo WhatsApp do próprio cliente. O rodapé diz isso em uma frase.",
-prompts:[{h:"Pedido 7: revisão de segurança",t:"Revise este código como um especialista em segurança. Liste em linguagem simples qualquer risco: chaves ou senhas no código, dados de pessoas guardados ou enviados, links externos e o que acontece se alguém tentar valores estranhos.\n\nNão altere nada ainda, só me explique cada risco e quanto ele é grave."}],
-miss:["Colar a chave da API dentro do HTML \"só para testar\" e publicar assim.","Salvar nomes e telefones de clientes numa planilha ou arquivo público.","Usar uma API paga sem limite de gasto."],
-out:"O app revisado e uma linha clara sobre o uso de dados no rodapé.",
-ex:{type:"sort",h:"Exercício: seguro ou arriscado?",task:"Classifique cada decisão.",opts:["Seguro","Arriscado"],items:[{t:"Colocar a chave da API de IA dentro do index.html",a:1,w:"Arriscado: qualquer pessoa vê o código e usa a sua chave por sua conta."},{t:"Mostrar a tabela de preços no app",a:0,w:"Seguro: é informação pública do negócio."},{t:"Guardar nome e telefone de cada cliente num arquivo do repositório público",a:1,w:"Arriscado: qualquer pessoa pode baixar esses dados."},{t:"Usar dados fictícios nos testes",a:0,w:"Seguro: é o jeito certo de testar."},{t:"Configurar um limite mensal de gasto na conta da API",a:0,w:"Seguro: evita uma conta-surpresa."}]}},
-{n:"Publicar e ouvir usuários",s:"Publicar",goal:"Colocar o app no ar de graça e ver pessoas reais usando.",
-intro:"O GitHub Pages publica um arquivo HTML como site, sem custo, num endereço como seunome.github.io/calculadora. Depois de publicar, o mais importante é observar três pessoas usando sem a sua ajuda.",
-ideas:["No plano gratuito do GitHub, o Pages publica a partir de repositórios públicos. Por isso, nada sigiloso pode estar no repositório.","O arquivo principal precisa se chamar index.html.","No teste com usuários, você observa e anota. Não explica nem defende o app."],
-steps:["Crie uma conta gratuita no github.com.","Crie um repositório público, por exemplo calculadora-orcamento.","Clique em Add file, depois em Upload files, envie o index.html e confirme em Commit changes.","Vá em Settings → Pages. Em Build and deployment, escolha Deploy from a branch, selecione a branch main e a pasta / (root), e clique em Save.","Espere alguns minutos e abra o endereço que aparece no topo da página Pages.","Teste com três pessoas usando o roteiro do pedido ao lado e anote onde cada uma travou."],
-case:"O app da Brilho Clean está neste mesmo repositório, na pasta build-with-ai/example. Publicado, ele vira um endereço que qualquer cliente abre no celular.",
-prompts:[{h:"Pedido 8: roteiro de teste com usuários",t:"Escreva um roteiro de teste com usuários de 10 minutos para esta calculadora: três tarefas para a pessoa fazer sozinha, sem ajuda, e três perguntas abertas para o final.\n\nEvite perguntas que induzam a resposta, como \"você gostou?\", e inclua um espaço para eu anotar onde a pessoa travou em cada tarefa."}],
-miss:["Publicar sem rodar de novo os testes do encontro 4.","Explicar o app enquanto a pessoa testa.","Mudar tudo depois de uma única opinião."],
-out:"O app no ar, com o endereço para compartilhar, e as anotações de três testes reais.",
-ex:{type:"sort",h:"Exercício: boa pergunta para o teste?",task:"Classifique cada pergunta.",opts:["Boa pergunta","Induz a resposta"],items:[{t:"Você gostou do app?",a:1,w:"Induz: as pessoas tendem a dizer que sim para agradar."},{t:"Faça um orçamento para uma casa de 3 quartos com limpeza pesada. Onde você parou ou ficou em dúvida?",a:0,w:"Boa: é uma tarefa real e mostra onde a pessoa trava."},{t:"O botão do WhatsApp é fácil de achar, né?",a:1,w:"Induz: a pergunta já traz a resposta."},{t:"O que você esperava que acontecesse ao tocar no botão do WhatsApp?",a:0,w:"Boa: é aberta e revela o que a pessoa espera."}]}}],
-fH:"Como a trilha foi construída",f1:"O framework de alfabetização em IA do Departamento do Trabalho dos EUA (TEN 07-25) trata o básico como ponto de partida e recomenda caminhos para continuar aprendendo, com prática. Esta trilha é esse próximo passo: cada encontro tem um exercício e uma entrega concreta. O encontro 5 se apoia no NIST AI Risk Management Framework.",f2:"Material gratuito e aberto, sem venda de serviços. Empresas, pessoas e telefones dos exemplos são fictícios.",f3:"Elaborado por Cassio Gainett. Protótipo, versão de prévia."},
-
-en:{brand:"Build with AI · level 2",title:"Build with AI",lead:"A free six-session track for people who don't code: you start from an idea and finish with a simple app that is tested and live on the internet, using AI and free tools.",cta1:"Start with session 1",cta2:"See the guide project",proto:"Level 2 of the track. Prerequisite: the Practical AI kit (level 1). Prototype under review.",
-projH:"The guide project: a real quote app",projP:"In every session you follow the build of the same app: the quote calculator for Brilho Clean, a fictional cleaning business in Orlando. Customers pick their options, see the price right away and send the request on WhatsApp. The app here was built with AI from the same requests you will use, and it works: try it.",openApp:"Open the app full screen",
-flow:["A one-sentence problem","A screen sketch and a price table","A first working version","Eight test cases passing","A security review done","The app live and tested with 3 people"],
-modsH:"Six sessions, one project from start to finish",outL:"You leave with",enc:"Session",fmt:"about 90 min",
-lIdeas:"Key ideas",lSteps:"Step by step",lPrompts:"Requests to copy into the AI",lMiss:"Common mistakes",caseL:"In the guide project",copy:"Copy",copied:"Copied",prev:"Previous",next:"Next",checkB:"Check",againB:"Try again",res:(h,n)=>h===n?`You got ${h} of ${n}. Perfect.`:`You got ${h} of ${n}. See the explanations.`,
-enc_:[
-{n:"From idea to problem",s:"Idea",goal:"Turn a loose idea into a clear problem, owned by a real person, that the first version solves.",
-intro:"Almost every project that stalls started too big. Before you open any tool, write down who has the problem, what happens today and what it costs in time or money.",
-ideas:["A real problem has an owner, a frequency and a cost: who suffers, how often and how much they lose.","The first version solves one thing, and solves it well.","Talk to the person with the problem before you build. Ten minutes of talking saves days of work."],
-steps:["Write your idea in one line, however it comes out.","Answer: who will use it, what they do today without the tool and how much time they lose.","Paste the request on the right into an AI and answer every question it asks.","Close it in one sentence: who loses, how much, why, and what the first version will solve."],
-case:"The owner of Brilho Clean, a fictional business with 4 employees, spends about an hour a day writing quotes by hand on WhatsApp. Problem sentence: \"Customers wait hours for a simple quote; the first version lets customers work out the price themselves and send a ready-made request.\"",
-prompts:[{h:"Request 1: define the problem",t:"I want to build a simple tool for a cleaning business with 4 employees in Orlando. Today the owner spends about an hour a day writing quotes by hand on WhatsApp.\n\nAsk me 5 questions, one at a time, to help me define the exact problem, who will use the tool and what the first version needs. Don't write any code."}],
-miss:["Starting from the technology (\"I want an AI app\") instead of the problem.","Trying to serve everyone in the first version.","Skipping the conversation with the person who has the problem."],
-out:"A one-sentence problem and a list of what goes into the first version.",
-ex:{type:"sort",h:"Exercise: clear or vague problem?",task:"Sort each statement.",opts:["Clear","Vague"],items:[{t:"I want an AI app for small businesses.",a:1,w:"Vague: it doesn't say who, what problem or what it costs."},{t:"The owner of Brilho Clean spends an hour a day writing quotes on WhatsApp.",a:0,w:"Clear: it has who, what and how much."},{t:"The bakery's customers don't know whether their custom cake will be ready in time for the party.",a:0,w:"Clear: you can picture the first version."},{t:"I want to improve customer service.",a:1,w:"Vague: improve how, for whom, measured how?"}]}},
-{n:"Design before you build",s:"Design",goal:"Settle screens, fields and rules on paper before asking for any code.",
-intro:"AI builds exactly what you describe. A vague description gets a vague result. A paper sketch and a table of rules are worth more than any well-written request.",
-ideas:["Sketch the screen by hand: what people see, what they fill in and what happens when they click.","Write the business rules in a table, with numbers. The AI must not make up prices.","Separate what belongs in version 1 from what comes later."],
-steps:["Sketch the main screen on paper, with every field and button.","Build the rules table with someone who knows the business, and have them approve it.","Paste the request on the right so the AI turns it all into a short specification.","Cut anything that isn't essential for version 1."],
-case:"The price table below was agreed with the owner of Brilho Clean before any code. Version 1 has a single screen; logins, scheduling and payment come later.",
-table:[["Standard cleaning","$90"],["Deep cleaning","$150"],["Move-in / move-out cleaning","$200"],["Each bedroom after the first","+$25"],["Each bathroom after the first","+$20"],["Oven / fridge / windows / laundry","$35 / $30 / $40 / $25"],["Monthly / every 2 weeks / weekly discount","5% / 10% / 15%"],["Discount on move-in / move-out","none"]],tableH:"Price rules (fictional)",
-prompts:[{h:"Request 2: version 1 specification",t:"Based on the problem we defined, describe the first version of the quote calculator in 10 points or fewer: what appears on screen, the fields the customer fills in, the price rules and what the result shows.\n\nUse exactly this price table: standard $90, deep $150, move-in/move-out $200; +$25 per bedroom and +$20 per bathroom after the first; oven $35, fridge $30, windows $40, laundry $25; 5% off monthly, 10% off every two weeks and 15% off weekly, with no discount on move-in/move-out.\n\nThen list what should wait for version 2. Don't write code yet."}],
-miss:["Asking for the app without rules and accepting prices the AI made up.","Putting logins, payments and an admin dashboard in version 1.","Sketching only in your head."],
-out:"A screen sketch and a rules table approved by someone who knows the business.",
-ex:{type:"pick",h:"Exercise: which is the right version 1?",task:"Pick one.",opts:[{t:"A. A calculator with customer logins, online payment, staff scheduling and a reports dashboard.",ok:0,w:"Too big: each of those parts is a project of its own. Version 1 solves only the quote."},{t:"B. A one-screen calculator: customers pick the type of cleaning, bedrooms, bathrooms and extras, see the total and send it on WhatsApp.",ok:1,w:"Right: it solves the main problem and can be built and tested in a few days."}]}},
-{n:"Build with AI",s:"Build",goal:"Produce a first working version and improve it in small steps.",
-intro:"With the sketch and rules ready, the build request becomes precise. Ask for a single HTML file: it opens in any browser, needs no installation and is easy to publish.",
-ideas:["A complete request says what it is, the fields, the rules with numbers, the behavior and the look.","After that, one fix at a time: what happened and what should have happened.","Save every version that works before asking for the next change."],
-steps:["Paste the build request into an AI that writes code, such as Claude or ChatGPT.","Copy the code from the answer into a text file named index.html and open it in your browser.","Test it with a case you can work out in your head.","Ask for one fix at a time, using the adjustment request as a model.","Each time a version works, save a copy: index-v1.html, index-v2.html, and so on."],
-case:"The first version already did the math right, but it allowed a weekly discount on move-out cleaning. The adjustment request fixed only that, and everything else stayed the same.",
-prompts:[{h:"Request 3: build version 1",t:"Create a single HTML file, with the CSS and JavaScript inside it and no external libraries, for the quote calculator of Brilho Clean, a fictional cleaning business in Orlando.\n\nFields: type of cleaning (standard, deep, move-in/move-out), number of bedrooms (1 to 6), number of bathrooms (1 to 5), extras (oven, fridge, windows, laundry) and frequency (one time, monthly, every two weeks, weekly).\n\nPrice rules: standard $90, deep $150, move-in/move-out $200; +$25 per bedroom and +$20 per bathroom after the first; oven $35, fridge $30, windows $40, laundry $25; 5% off monthly, 10% off every two weeks and 15% off weekly, applied to the total.\n\nShow each line item and the total, updating instantly when any field changes. Add a \"Request on WhatsApp\" button that opens a ready-made message with the summary to +1 407 555 0100. Don't save any data.\n\nClean look, large text and buttons that are easy to tap on a phone. Text in English, Spanish and Portuguese, with a button to switch languages."},{h:"Request 4: one adjustment at a time",t:"It works, but move-in/move-out cleaning is a one-time service: when it is selected, the frequency should lock to \"one time\" with no discount, plus a short sentence explaining why.\n\nFix only that, change nothing else, and tell me in one sentence what you changed."}],
-miss:["Asking to \"make it all better\" and losing what already worked.","Pasting back only part of the code and breaking the file.","Accepting the first version without checking the math."],
-out:"A first version working in your browser, saved in copies.",
-ex:{type:"sort",h:"Exercise: good adjustment request?",task:"Sort each request.",opts:["Good request","Bad request"],items:[{t:"Make it prettier and better.",a:1,w:"Bad: it doesn't say what to change, and the AI may redo everything."},{t:"The total doesn't change when I change the number of bathrooms. It should add $20 per bathroom after the first. Fix only that.",a:0,w:"Good: it says what happens, what should happen and limits the change."},{t:"Make the button text 18px and change nothing else.",a:0,w:"Good: specific and limited."},{t:"Rebuild the whole app with a different technology.",a:1,w:"Bad: you lose everything you have already tested."}]}},
-{n:"Test and fix",s:"Test",goal:"Prove the app does the math right before anyone relies on it.",
-intro:"An app that gets the price wrong is worse than no app. Test with cases worked out by hand, including the extremes, and record the result of each one.",
-ideas:["A test case is an input with the expected result worked out beforehand, by hand.","Test the common case, the minimum, the maximum and every special rule.","When something fails, describe the error exactly and ask for an explanation before the fix."],
-steps:["Ask for the table of test cases with the request on the right.","Check at least three expected results by hand. AI makes math mistakes too.","Run each case in the app and mark it passed or failed.","For each failure, use the fix request.","After every fix, run all the tests again."],
-case:"The 6 cases below were checked by hand and pass in the finished app. Example: deep cleaning, 6 bedrooms, 5 bathrooms, all extras, weekly = $150 + $125 + $80 + $130 = $485, minus 15% = $412.25.",
-table:[["Standard, 1 bed, 1 bath, every 2 weeks","$81.00"],["Move-out, 1 bed, 1 bath, weekly","$200.00"],["Deep, 2 beds, 1 bath, windows, one time","$215.00"],["Standard, 3 beds, 2 baths, oven, weekly","$165.75"],["Standard, 4 beds, 2 baths, fridge, monthly","$204.25"],["Deep, 6 beds, 5 baths, all extras, weekly","$412.25"]],tableH:"Guide project test cases",
-prompts:[{h:"Request 5: test cases",t:"Build a table of 8 test cases for this calculator: the inputs for each case and the expected total, worked out step by step. Include the minimum case, the maximum case, move-in/move-out cleaning with weekly frequency, and one case with every extra."},{h:"Request 6: fix a failure",t:"In case 6 (deep cleaning, 6 bedrooms, 5 bathrooms, all extras, weekly) the app shows $391.00, but the expected total is $412.25.\n\nExplain in plain language why this happens and fix only that problem, changing nothing else."}],
-miss:["Testing only the common case.","Trusting the AI's expected result without checking it by hand.","Fixing one bug and not retesting what already worked."],
-out:"A test table with every case passing.",
-ex:{type:"spot",h:"Exercise: find the wrong results",task:"These are results one version of the app showed. Compare them with the rules and tap the wrong ones.",polH:"Price rules",pol:"Standard $90, deep $150, move-out $200. +$25 per bedroom and +$20 per bathroom after the first. Oven $35, fridge $30, windows $40. Discount: monthly 5%, every 2 weeks 10%, weekly 15%; none on move-out.",ask:"Results shown by the app",items:[{t:"Standard, 1 bed, 1 bath, every 2 weeks: $81.00",bad:0,w:"Right: $90 with 10% off."},{t:"Move-out, 1 bed, 1 bath, weekly: $170.00",bad:1,w:"Wrong: move-out has no discount. It should be $200.00."},{t:"Deep, 2 beds, 1 bath, windows, one time: $215.00",bad:0,w:"Right: $150 + $25 + $40."},{t:"Standard, 4 beds, 2 baths, fridge, monthly: $215.00",bad:1,w:"Wrong: the 5% discount is missing. It should be $204.25."}]}},
-{n:"Security, data and costs",s:"Security",goal:"Go live without exposing customer data, passwords or your account to surprise charges.",
-intro:"This is where AI-built projects go wrong most often. A published HTML file can be read by anyone, including everything written in its code.",
-ideas:["Everything in the HTML is public. API keys, passwords and tokens never go in code that runs in the browser.","If the app uses an AI API, the key lives on a server, and the account has a spending limit set.","Don't store customer data you don't need. Data that doesn't exist can't leak."],
-steps:["Ask for the security review with the request on the right.","Search the file for the words key, token, password and secret.","Use only fictional data in tests.","If you use any paid API, set a monthly spending limit before going live.","Add one line to the app's footer saying what it does with users' data."],
-case:"The Brilho Clean calculator stores nothing and uses no keys: the summary goes straight out through the customer's own WhatsApp. The footer says so in one sentence.",
-prompts:[{h:"Request 7: security review",t:"Review this code as a security expert. List in plain language any risk: keys or passwords in the code, personal data stored or sent, external links, and what happens if someone tries strange values.\n\nDon't change anything yet; just explain each risk and how serious it is."}],
-miss:["Pasting the API key into the HTML \"just to test\" and publishing it that way.","Saving customers' names and phone numbers in a public spreadsheet or file.","Using a paid API with no spending limit."],
-out:"A reviewed app and a clear line about data use in its footer.",
-ex:{type:"sort",h:"Exercise: safe or risky?",task:"Sort each decision.",opts:["Safe","Risky"],items:[{t:"Putting the AI API key inside index.html",a:1,w:"Risky: anyone can see the code and use your key on your bill."},{t:"Showing the price table in the app",a:0,w:"Safe: it is public business information."},{t:"Saving each customer's name and phone in a file in the public repository",a:1,w:"Risky: anyone can download that data."},{t:"Using fictional data in tests",a:0,w:"Safe: that is the right way to test."},{t:"Setting a monthly spending limit on the API account",a:0,w:"Safe: it prevents a surprise bill."}]}},
-{n:"Go live and listen to users",s:"Go live",goal:"Put the app online for free and watch real people use it.",
-intro:"GitHub Pages publishes an HTML file as a website, free, at an address like yourname.github.io/calculator. After it is live, the most important step is watching three people use it without your help.",
-ideas:["On GitHub's free plan, Pages publishes from public repositories, so nothing confidential can be in the repository.","The main file must be named index.html.","In user tests, you watch and take notes. You don't explain or defend the app."],
-steps:["Create a free account on github.com.","Create a public repository, for example quote-calculator.","Click Add file, then Upload files, upload index.html and confirm with Commit changes.","Go to Settings → Pages. Under Build and deployment, choose Deploy from a branch, select the main branch and the / (root) folder, and click Save.","Wait a few minutes and open the address shown at the top of the Pages screen.","Test with three people using the script from the request on the right, and note where each one got stuck."],
-case:"The Brilho Clean app lives in this same repository, in the build-with-ai/example folder. Once published, it becomes an address any customer can open on their phone.",
-prompts:[{h:"Request 8: user test script",t:"Write a 10-minute user test script for this calculator: three tasks for the person to do alone, without help, and three open questions for the end.\n\nAvoid leading questions such as \"did you like it?\", and include space for me to note where the person got stuck on each task."}],
-miss:["Going live without rerunning the tests from session 4.","Explaining the app while the person is testing it.","Changing everything after a single opinion."],
-out:"The app live, with an address to share, and notes from three real tests.",
-ex:{type:"sort",h:"Exercise: good test question?",task:"Sort each question.",opts:["Good question","Leading question"],items:[{t:"Did you like the app?",a:1,w:"Leading: people tend to say yes to be nice."},{t:"Get a quote for a 3-bedroom house with deep cleaning. Where did you stop or hesitate?",a:0,w:"Good: it is a real task and shows where the person gets stuck."},{t:"The WhatsApp button is easy to find, right?",a:1,w:"Leading: the question already contains the answer."},{t:"What did you expect to happen when you tapped the WhatsApp button?",a:0,w:"Good: it is open and reveals what the person expects."}]}}],
-fH:"How the track was built",f1:"The U.S. Department of Labor's AI Literacy Framework (TEN 07-25) treats the basics as a starting point and recommends pathways for continued learning, with hands-on practice. This track is that next step: every session has an exercise and a concrete deliverable. Session 5 draws on the NIST AI Risk Management Framework.",f2:"Free, open material. Nothing for sale. Businesses, people and phone numbers in the examples are fictional.",f3:"Created by Cassio Gainett. Prototype, preview version."},
-
-es:{brand:"Construye con IA · nivel 2",title:"Construye con IA",lead:"Una ruta gratuita de seis sesiones para quienes no programan: partes de una idea y terminas con una app sencilla, probada y publicada en internet, usando IA y herramientas gratuitas.",cta1:"Empezar por la sesión 1",cta2:"Ver el proyecto guía",proto:"Nivel 2 de la ruta. Requisito: el kit IA Práctica (nivel 1). Prototipo en revisión.",
-projH:"El proyecto guía: una app de presupuestos real",projP:"En cada sesión sigues la construcción de la misma app: la calculadora de presupuestos de Brilho Clean, una empresa de limpieza ficticia de Orlando. El cliente elige las opciones, ve el precio al instante y envía el pedido por WhatsApp. La app de al lado se construyó con IA a partir de los mismos pedidos que vas a usar, y funciona: pruébala.",openApp:"Abrir la app en pantalla completa",
-flow:["Una frase del problema","Boceto de la pantalla y tabla de precios","Primera versión funcionando","Ocho casos de prueba aprobados","Revisión de seguridad hecha","App publicada y probada con 3 personas"],
-modsH:"Seis sesiones, un proyecto de principio a fin",outL:"Sales con",enc:"Sesión",fmt:"unos 90 min",
-lIdeas:"Ideas clave",lSteps:"Paso a paso",lPrompts:"Pedidos para copiar en la IA",lMiss:"Errores comunes",caseL:"En el proyecto guía",copy:"Copiar",copied:"Copiado",prev:"Anterior",next:"Siguiente",checkB:"Revisar",againB:"Intentar de nuevo",res:(h,n)=>h===n?`Acertaste ${h} de ${n}. Perfecto.`:`Acertaste ${h} de ${n}. Mira las explicaciones.`,
-enc_:[
-{n:"De la idea al problema",s:"Idea",goal:"Convertir una idea suelta en un problema claro, de una persona real, que la primera versión resuelve.",
-intro:"Casi todo proyecto que se estanca empezó demasiado grande. Antes de abrir cualquier herramienta, escribe quién tiene el problema, qué pasa hoy y cuánto cuesta en tiempo o dinero.",
-ideas:["Un problema real tiene dueño, frecuencia y costo: quién lo sufre, cuántas veces y cuánto pierde.","La primera versión resuelve una sola cosa, y bien.","Habla con quien tiene el problema antes de construir. Diez minutos de conversación ahorran días de trabajo."],
-steps:["Escribe tu idea en una línea, como te salga.","Responde: quién la va a usar, qué hace hoy sin la herramienta y cuánto tiempo pierde.","Pega el pedido de al lado en una IA y responde todas sus preguntas.","Ciérralo en una frase: quién pierde, cuánto, por qué y qué resolverá la primera versión."],
-case:"La dueña de Brilho Clean, empresa ficticia con 4 empleadas, pierde cerca de una hora al día armando presupuestos a mano por WhatsApp. Frase del problema: \"Los clientes esperan horas por un presupuesto sencillo; la primera versión deja que el propio cliente calcule el precio y envíe el pedido listo.\"",
-prompts:[{h:"Pedido 1: definir el problema",t:"Quiero crear una herramienta sencilla para una empresa de limpieza con 4 empleadas en Orlando. Hoy la dueña pierde cerca de una hora al día armando presupuestos a mano por WhatsApp.\n\nHazme 5 preguntas, una por una, para ayudarme a definir el problema exacto, quién usará la herramienta y qué necesita la primera versión. No escribas código."}],
-miss:["Empezar por la tecnología (\"quiero una app con IA\") en lugar del problema.","Querer atender a todo el mundo en la primera versión.","Saltarse la conversación con quien tiene el problema."],
-out:"Una frase del problema y la lista de lo que entra en la primera versión.",
-ex:{type:"sort",h:"Ejercicio: ¿problema claro o vago?",task:"Clasifica cada frase.",opts:["Claro","Vago"],items:[{t:"Quiero una app con IA para pequeñas empresas.",a:1,w:"Vago: no dice quién, qué problema ni cuánto cuesta."},{t:"La dueña de Brilho Clean pierde una hora al día armando presupuestos por WhatsApp.",a:0,w:"Claro: tiene quién, qué y cuánto."},{t:"Los clientes de la panadería no saben si su pastel por encargo estará listo a tiempo para la fiesta.",a:0,w:"Claro: se puede imaginar la primera versión."},{t:"Quiero mejorar la atención al cliente.",a:1,w:"Vago: ¿mejorar cómo, para quién, medido cómo?"}]}},
-{n:"Diseñar antes de construir",s:"Diseñar",goal:"Decidir pantallas, campos y reglas en papel antes de pedir cualquier código.",
-intro:"La IA construye exactamente lo que describes. Si la descripción es vaga, el resultado también. Un boceto en papel y una tabla de reglas valen más que cualquier pedido bien escrito.",
-ideas:["Dibuja la pantalla a mano: qué ve la persona, qué llena y qué pasa al hacer clic.","Escribe las reglas del negocio en una tabla, con números. La IA no debe inventar precios.","Separa lo que va en la versión 1 de lo que queda para después."],
-steps:["Dibuja la pantalla principal en una hoja, con cada campo y botón.","Arma la tabla de reglas con quien conoce el negocio y pide que la apruebe.","Pega el pedido de al lado para que la IA lo organice en una especificación corta.","Quita todo lo que no sea esencial para la versión 1."],
-case:"La tabla de precios de abajo se definió con la dueña de Brilho Clean antes de cualquier código. La versión 1 tiene una sola pantalla; inicio de sesión, agenda y pagos quedan para después.",
-table:[["Limpieza estándar","$90"],["Limpieza profunda","$150"],["Limpieza de mudanza","$200"],["Cada habitación después de la primera","+$25"],["Cada baño después del primero","+$20"],["Horno / refrigerador / ventanas / lavandería","$35 / $30 / $40 / $25"],["Descuento mensual / quincenal / semanal","5% / 10% / 15%"],["Descuento en mudanza","no tiene"]],tableH:"Reglas de precio (ficticias)",
-prompts:[{h:"Pedido 2: especificación de la versión 1",t:"Con base en el problema que definimos, describe la primera versión de la calculadora de presupuestos en 10 puntos como máximo: qué aparece en pantalla, los campos que llena el cliente, las reglas de precio y qué muestra el resultado.\n\nUsa exactamente esta tabla de precios: estándar $90, profunda $150, mudanza $200; +$25 por habitación y +$20 por baño después del primero; horno $35, refrigerador $30, ventanas $40, lavandería $25; 5% de descuento mensual, 10% quincenal y 15% semanal, sin descuento en mudanza.\n\nDespués, enumera lo que debe quedar para la versión 2. Todavía no escribas código."}],
-miss:["Pedir la app sin reglas y aceptar precios inventados por la IA.","Poner inicio de sesión, pagos y panel de administración en la versión 1.","Dibujar solo en la cabeza."],
-out:"Un boceto de la pantalla y una tabla de reglas aprobada por quien conoce el negocio.",
-ex:{type:"pick",h:"Ejercicio: ¿cuál es la versión 1 correcta?",task:"Elige una.",opts:[{t:"A. Calculadora con inicio de sesión de clientes, pago en línea, agenda de las empleadas y panel de informes.",ok:0,w:"Demasiado grande: cada parte es un proyecto. La versión 1 resuelve solo el presupuesto."},{t:"B. Calculadora en una pantalla: el cliente elige el tipo de limpieza, habitaciones, baños y extras, ve el total y lo envía por WhatsApp.",ok:1,w:"Correcto: resuelve el problema principal y se puede construir y probar en pocos días."}]}},
-{n:"Construir con IA",s:"Construir",goal:"Generar una primera versión que funcione y mejorarla en pasos pequeños.",
-intro:"Con el boceto y las reglas listos, el pedido de construcción se vuelve preciso. Pide un único archivo HTML: abre en cualquier navegador, no requiere instalar nada y es fácil de publicar.",
-ideas:["Un pedido completo dice qué es, los campos, las reglas con números, el comportamiento y el aspecto.","Después, una corrección a la vez: qué pasó y qué debería haber pasado.","Guarda cada versión que funciona antes de pedir el siguiente cambio."],
-steps:["Pega el pedido de construcción en una IA que escriba código, como Claude o ChatGPT.","Copia el código de la respuesta en un archivo de texto llamado index.html y ábrelo en el navegador.","Pruébalo con un caso que puedas calcular de cabeza.","Pide una corrección a la vez, usando el pedido de ajuste como modelo.","Cada vez que una versión funcione, guarda una copia: index-v1.html, index-v2.html, y así."],
-case:"La primera versión ya calculaba bien, pero permitía descuento semanal en la limpieza de mudanza. El pedido de ajuste corrigió solo eso, y el resto quedó igual.",
-prompts:[{h:"Pedido 3: construir la versión 1",t:"Crea un único archivo HTML, con el CSS y el JavaScript dentro y sin bibliotecas externas, para la calculadora de presupuestos de Brilho Clean, una empresa de limpieza ficticia de Orlando.\n\nCampos: tipo de limpieza (estándar, profunda, mudanza), número de habitaciones (1 a 6), número de baños (1 a 5), extras (horno, refrigerador, ventanas, lavandería) y frecuencia (una vez, mensual, quincenal, semanal).\n\nReglas de precio: estándar $90, profunda $150, mudanza $200; +$25 por habitación y +$20 por baño después del primero; horno $35, refrigerador $30, ventanas $40, lavandería $25; descuento de 5% mensual, 10% quincenal y 15% semanal sobre el total.\n\nMuestra cada concepto y el total, actualizando al instante cuando cambie cualquier campo. Agrega un botón \"Pedir por WhatsApp\" que abra un mensaje listo con el resumen para el +1 407 555 0100. No guardes ningún dato.\n\nAspecto limpio, letra grande y botones fáciles de tocar en el celular. Textos en inglés, español y portugués, con un botón para cambiar el idioma."},{h:"Pedido 4: un ajuste a la vez",t:"Funciona, pero la limpieza de mudanza es un servicio único: cuando se elija, la frecuencia debe quedar fija en \"una vez\", sin descuento, con una frase corta que explique por qué.\n\nCorrige solo eso, no cambies nada más y dime en una frase qué modificaste."}],
-miss:["Pedir \"mejóralo todo\" y perder lo que ya funcionaba.","Pegar de vuelta solo una parte del código y romper el archivo.","Aceptar la primera versión sin revisar la cuenta."],
-out:"Una primera versión funcionando en tu navegador y guardada en copias.",
-ex:{type:"sort",h:"Ejercicio: ¿buen pedido de ajuste?",task:"Clasifica cada pedido.",opts:["Buen pedido","Mal pedido"],items:[{t:"Hazlo más bonito y mejor.",a:1,w:"Malo: no dice qué cambiar, y la IA puede rehacerlo todo."},{t:"El total no cambia cuando cambio el número de baños. Debería sumar $20 por baño después del primero. Corrige solo eso.",a:0,w:"Bueno: dice qué pasa, qué debería pasar y limita el cambio."},{t:"Aumenta el texto de los botones a 18px y no cambies nada más.",a:0,w:"Bueno: específico y limitado."},{t:"Rehaz toda la app con otra tecnología.",a:1,w:"Malo: pierdes todo lo que ya probaste."}]}},
-{n:"Probar y corregir",s:"Probar",goal:"Demostrar que la app hace bien la cuenta antes de que alguien dependa de ella.",
-intro:"Una app que se equivoca en el precio es peor que no tener app. Prueba con casos calculados a mano, incluidos los extremos, y anota el resultado de cada uno.",
-ideas:["Un caso de prueba es una entrada con el resultado esperado calculado antes, a mano.","Prueba el caso común, el mínimo, el máximo y cada regla especial.","Cuando algo falle, describe el error con exactitud y pide la explicación antes de la corrección."],
-steps:["Pide la tabla de casos de prueba con el pedido de al lado.","Revisa a mano al menos tres resultados esperados. La IA también se equivoca en las cuentas.","Ejecuta cada caso en la app y marca si pasó o falló.","Para cada falla, usa el pedido de corrección.","Después de cada corrección, vuelve a ejecutar todas las pruebas."],
-case:"Los 6 casos de abajo se revisaron a mano y pasan en la app terminada. Ejemplo: limpieza profunda, 6 habitaciones, 5 baños, todos los extras, semanal = $150 + $125 + $80 + $130 = $485, menos 15% = $412.25.",
-table:[["Estándar, 1 habitación, 1 baño, quincenal","$81.00"],["Mudanza, 1 habitación, 1 baño, semanal","$200.00"],["Profunda, 2 habitaciones, 1 baño, ventanas, una vez","$215.00"],["Estándar, 3 habitaciones, 2 baños, horno, semanal","$165.75"],["Estándar, 4 habitaciones, 2 baños, refrigerador, mensual","$204.25"],["Profunda, 6 habitaciones, 5 baños, todos los extras, semanal","$412.25"]],tableH:"Casos de prueba del proyecto guía",
-prompts:[{h:"Pedido 5: casos de prueba",t:"Arma una tabla con 8 casos de prueba para esta calculadora: las entradas de cada caso y el total esperado, calculado paso a paso. Incluye el caso mínimo, el máximo, la limpieza de mudanza con frecuencia semanal y un caso con todos los extras."},{h:"Pedido 6: corregir una falla",t:"En el caso 6 (limpieza profunda, 6 habitaciones, 5 baños, todos los extras, semanal) la app muestra $391.00, pero el total esperado es $412.25.\n\nExplica en lenguaje sencillo por qué pasa esto y corrige solo ese problema, sin cambiar nada más."}],
-miss:["Probar solo el caso común.","Confiar en el resultado esperado de la IA sin revisarlo a mano.","Corregir un error y no volver a probar lo que ya funcionaba."],
-out:"Una tabla de pruebas con todos los casos aprobados.",
-ex:{type:"spot",h:"Ejercicio: encuentra los resultados incorrectos",task:"Estos son resultados que mostró una versión de la app. Compáralos con las reglas y toca los incorrectos.",polH:"Reglas de precio",pol:"Estándar $90, profunda $150, mudanza $200. +$25 por habitación y +$20 por baño después del primero. Horno $35, refrigerador $30, ventanas $40. Descuento: mensual 5%, quincenal 10%, semanal 15%; no aplica a mudanza.",ask:"Resultados que mostró la app",items:[{t:"Estándar, 1 habitación, 1 baño, quincenal: $81.00",bad:0,w:"Correcto: $90 con 10% de descuento."},{t:"Mudanza, 1 habitación, 1 baño, semanal: $170.00",bad:1,w:"Incorrecto: la mudanza no tiene descuento. Debería ser $200.00."},{t:"Profunda, 2 habitaciones, 1 baño, ventanas, una vez: $215.00",bad:0,w:"Correcto: $150 + $25 + $40."},{t:"Estándar, 4 habitaciones, 2 baños, refrigerador, mensual: $215.00",bad:1,w:"Incorrecto: falta el descuento de 5%. Debería ser $204.25."}]}},
-{n:"Seguridad, datos y costos",s:"Seguridad",goal:"Publicar sin exponer datos de clientes, contraseñas ni tu cuenta a cobros inesperados.",
-intro:"Aquí es donde más fallan los proyectos hechos con IA. Un archivo HTML publicado lo puede leer cualquiera, incluido todo lo que esté escrito en el código.",
-ideas:["Todo lo que está en el HTML es público. Las claves de API, contraseñas y tokens nunca van en el código que corre en el navegador.","Si la app usa una API de IA, la clave vive en un servidor y la cuenta tiene un límite de gasto configurado.","No guardes datos de clientes si no los necesitas. Un dato que no existe no se filtra."],
-steps:["Pide la revisión de seguridad con el pedido de al lado.","Busca en el archivo las palabras key, token, password y secret.","Usa solo datos ficticios en las pruebas.","Si usas alguna API de pago, configura un límite mensual de gasto antes de publicar.","Escribe una línea en el pie de la app que diga qué hace con los datos de quien la usa."],
-case:"La calculadora de Brilho Clean no guarda nada ni usa ninguna clave: el resumen sale directo por el WhatsApp del propio cliente. El pie de página lo dice en una frase.",
-prompts:[{h:"Pedido 7: revisión de seguridad",t:"Revisa este código como un experto en seguridad. Enumera en lenguaje sencillo cualquier riesgo: claves o contraseñas en el código, datos personales guardados o enviados, enlaces externos y qué pasa si alguien prueba valores extraños.\n\nNo cambies nada todavía; solo explícame cada riesgo y qué tan grave es."}],
-miss:["Pegar la clave de la API en el HTML \"solo para probar\" y publicarlo así.","Guardar nombres y teléfonos de clientes en una hoja o archivo público.","Usar una API de pago sin límite de gasto."],
-out:"La app revisada y una línea clara sobre el uso de datos en el pie de página.",
-ex:{type:"sort",h:"Ejercicio: ¿seguro o riesgoso?",task:"Clasifica cada decisión.",opts:["Seguro","Riesgoso"],items:[{t:"Poner la clave de la API de IA dentro de index.html",a:1,w:"Riesgoso: cualquiera ve el código y usa tu clave a tu costo."},{t:"Mostrar la tabla de precios en la app",a:0,w:"Seguro: es información pública del negocio."},{t:"Guardar el nombre y el teléfono de cada cliente en un archivo del repositorio público",a:1,w:"Riesgoso: cualquiera puede descargar esos datos."},{t:"Usar datos ficticios en las pruebas",a:0,w:"Seguro: es la forma correcta de probar."},{t:"Configurar un límite mensual de gasto en la cuenta de la API",a:0,w:"Seguro: evita una factura sorpresa."}]}},
-{n:"Publicar y escuchar a los usuarios",s:"Publicar",goal:"Poner la app en línea gratis y ver a personas reales usándola.",
-intro:"GitHub Pages publica un archivo HTML como sitio web, sin costo, en una dirección como tunombre.github.io/calculadora. Después de publicar, lo más importante es observar a tres personas usándola sin tu ayuda.",
-ideas:["En el plan gratuito de GitHub, Pages publica desde repositorios públicos, así que nada confidencial puede estar en el repositorio.","El archivo principal debe llamarse index.html.","En la prueba con usuarios, observas y anotas. No explicas ni defiendes la app."],
-steps:["Crea una cuenta gratuita en github.com.","Crea un repositorio público, por ejemplo calculadora-presupuesto.","Haz clic en Add file y luego en Upload files, sube index.html y confirma con Commit changes.","Ve a Settings → Pages. En Build and deployment, elige Deploy from a branch, selecciona la rama main y la carpeta / (root), y haz clic en Save.","Espera unos minutos y abre la dirección que aparece arriba en la pantalla de Pages.","Prueba con tres personas usando el guion del pedido de al lado y anota dónde se trabó cada una."],
-case:"La app de Brilho Clean está en este mismo repositorio, en la carpeta build-with-ai/example. Publicada, se convierte en una dirección que cualquier cliente abre en su celular.",
-prompts:[{h:"Pedido 8: guion de prueba con usuarios",t:"Escribe un guion de prueba con usuarios de 10 minutos para esta calculadora: tres tareas para que la persona haga sola, sin ayuda, y tres preguntas abiertas para el final.\n\nEvita preguntas que induzcan la respuesta, como \"¿te gustó?\", e incluye espacio para que yo anote dónde se trabó la persona en cada tarea."}],
-miss:["Publicar sin volver a ejecutar las pruebas de la sesión 4.","Explicar la app mientras la persona la prueba.","Cambiarlo todo después de una sola opinión."],
-out:"La app en línea, con una dirección para compartir, y las notas de tres pruebas reales.",
-ex:{type:"sort",h:"Ejercicio: ¿buena pregunta para la prueba?",task:"Clasifica cada pregunta.",opts:["Buena pregunta","Induce la respuesta"],items:[{t:"¿Te gustó la app?",a:1,w:"Induce: la gente tiende a decir que sí para quedar bien."},{t:"Haz un presupuesto para una casa de 3 habitaciones con limpieza profunda. ¿Dónde te detuviste o dudaste?",a:0,w:"Buena: es una tarea real y muestra dónde se traba la persona."},{t:"El botón de WhatsApp es fácil de encontrar, ¿verdad?",a:1,w:"Induce: la pregunta ya trae la respuesta."},{t:"¿Qué esperabas que pasara al tocar el botón de WhatsApp?",a:0,w:"Buena: es abierta y revela lo que la persona espera."}]}}],
-fH:"Cómo se construyó la ruta",f1:"El marco de alfabetización en IA del Departamento de Trabajo de EE. UU. (TEN 07-25) trata lo básico como punto de partida y recomienda rutas para seguir aprendiendo, con práctica. Esta ruta es ese siguiente paso: cada sesión tiene un ejercicio y un entregable concreto. La sesión 5 se apoya en el NIST AI Risk Management Framework.",f2:"Material gratuito y abierto, sin venta de servicios. Las empresas, personas y teléfonos de los ejemplos son ficticios.",f3:"Elaborado por Cassio Gainett. Prototipo, versión preliminar."}
-};
+const K=window.KIT;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=store.get("cci-lang");if(!T[lang])lang="en";
-let cur=0,ans={},checked=false;
-const N=6;
+const load=(k,d)=>{try{const v=JSON.parse(store.get(k));return v??d}catch(e){return d}};
+let lang=store.get("cci-lang")||store.get("kit-lang");if(!K[lang])lang=K.en?"en":Object.keys(K)[0];
+let prog=load("bwa-prog",{});if(typeof prog!=="object"||!prog)prog={};
+let mi=null,cur=0;
+const ans={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function fromHash(){const m=/^#e([1-6])$/.exec(location.hash);return m?+m[1]-1:null}
-function renderTop(t){
-  $("shelf").innerHTML=t.enc_.map((m,i)=>`<a class="book${i===cur?" on":""}" href="#e${i+1}">${icons[i]}<div><div class="nm">${m.n}</div><div class="dur">${t.enc} ${i+1} · ${t.fmt}</div></div></a>`).join("");
-  $("flow").innerHTML=t.flow.map((f,i)=>`<li><b>${i+1}</b><span>${f}</span></li>`).join("");
-  $("mods").innerHTML=t.enc_.map((m,i)=>`<div class="row"><div><h3><a href="#e${i+1}">${t.enc} ${i+1}: ${m.n}</a></h3></div><div><p>${m.goal}</p></div><div class="lbl o">${t.outL}<br><b style="color:var(--ink);font-weight:500">${m.out}</b></div></div>`).join("");
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const seen=i=>Array.isArray(prog[i])?prog[i]:[];
+function mark(i,s){const a=new Set(seen(i));a.add(s);prog[i]=[...a];store.set("bwa-prog",JSON.stringify(prog));}
+
+function renderHome(t){
+  const u=t.ui,ms=t.modules;
+  const nextM=ms.findIndex((m,i)=>seen(i).length<m.steps.length);
+  $("shelf").innerHTML=ms.map((m,i)=>{const d=Math.min(seen(i).length,m.steps.length),n=m.steps.length;return `<a class="book${i===(nextM<0?0:nextM)?" on":""}" href="#s${i+1}">${icons[i]}<div class="num">${esc(u.module)} ${i+1}</div><div class="nm">${esc(m.title)}</div><p>${esc(m.short)}</p><div class="pg"><div class="mini"><div style="width:${d/n*100}%"></div></div>${d?esc(fill(u.stopsDone,{d,n})):esc(u.notStarted)}</div></a>`}).join("");
+  const sb=$("startBtn"),k=nextM<0?0:nextM;sb.href="#s"+(k+1);sb.textContent=`${u.open} ${u.module.toLowerCase()} ${k+1}`;
+  $("flow").innerHTML=u.stages.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x)}</span></li>`).join("");
 }
-function score(ex){
-  if(ex.type==="sort")return ex.items.filter((it,i)=>ans[i]===it.a).length;
-  if(ex.type==="pick")return ex.opts.findIndex(o=>o.ok)===ans.pick?1:0;
-  return ex.items.filter((it,i)=>!!it.bad===!!ans[i]).length;
+function qHtml(key,it){
+  const a=ans[key];
+  return `<div class="q"><p>${esc(it.q)}</p><div class="opts">${it.opts.map((o,j)=>{let c="";if(a!==undefined){if(j===it.a)c=" good";else if(j===a)c=" bad"}return `<button class="opt${c}" data-q="${key}" data-j="${j}" ${a!==undefined?"disabled":""}>${esc(o)}</button>`}).join("")}</div>${a!==undefined?`<p class="why ${a===it.a?"g":"b"}">${esc(it.why)}</p>`:""}</div>`;
 }
-function renderEx(t){
-  const ex=t.enc_[cur].ex;let body="";
-  if(ex.type==="sort"){
-    body=ex.items.map((it,i)=>{const ok=checked?(ans[i]===it.a):null;return `<div class="it${checked?(ok?" good":" bad"):""}"><p>${it.t}</p><div class="seg">${ex.opts.map((o,j)=>`<button data-i="${i}" data-o="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join("")}</div>${checked?`<span class="why ${ok?"g":"b"}">${it.w}</span>`:""}</div>`}).join("");
-  }else if(ex.type==="pick"){
-    body=`<div class="opts">${ex.opts.map((o,i)=>{const p=ans.pick===i;const cls=checked?(o.ok?" good":(p?" bad":"")):"";const why=checked&&(o.ok||p)?`<span class="why ${o.ok?"g":"b"}">${o.w}</span>`:"";return `<button class="opt${cls}" data-p="${i}" aria-pressed="${p}">${o.t}${why}</button>`}).join("")}</div>`;
-  }else{
-    body=`<div class="policy"><b>${ex.polH}</b>${ex.pol}</div><div class="ask">${ex.ask}</div><div class="opts">${ex.items.map((it,i)=>{const p=!!ans[i];let cls="",why="";if(checked){if(it.bad)cls=p?" good":" bad";else if(p)cls=" bad";if(it.bad||p)why=`<span class="why ${(!!it.bad===p)?"g":"b"}">${it.w}</span>`}return `<button class="opt${cls}" data-s="${i}" aria-pressed="${p}">${it.t}${why}</button>`}).join("")}</div>`;
+function page(t){
+  const u=t.ui,s=t.modules[mi].steps[cur],k=mi+"-"+cur;let h=`<h2>${esc(s.h)}</h2>`;
+  const ps=a=>(a||[]).map(x=>`<p>${esc(x)}</p>`).join("");
+  if(s.type==="poll"){
+    const a=ans["p"+k];
+    h+=ps(s.p)+`<div class="q"><p>${esc(s.q)}</p><div class="opts">${s.opts.map((o,j)=>`<button class="opt${a===j?" good":""}" data-poll="${j}">${esc(o.t)}</button>`).join("")}</div>${a!==undefined?`<p class="why">${esc(s.opts[a].r)}</p>`:""}</div>`;
+  }else if(s.type==="read"){
+    h+=ps(s.p);
+    if(s.cards)h+=`<div class="cards">${s.cards.map(c=>`<div class="card"><h3>${esc(c.h)}</h3><p>${esc(c.t)}</p>${c.ex?`<p class="ex">${esc(c.ex)}</p>`:""}</div>`).join("")}</div>`;
+    if(s.code)h+=`<pre class="code">${esc(s.code)}</pre>`;
+    if(s.call)h+=`<div class="call"><p>${esc(s.call)}</p></div>`;
+    h+=ps(s.after);
+    if(s.check)h+=qHtml(k+"-c",s.check);
+  }else if(s.type==="table"){
+    h+=ps(s.p)+`<div class="scroll"><table><tr>${s.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${s.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`+ps(s.after);
+  }else if(s.type==="try"){
+    h+=ps(s.p)+s.acts.map((a,i)=>`<div class="act"><div class="ph"><h3>${esc(a.h)}</h3>${a.prompt?`<button class="btn sm" data-copy="${i}">${esc(u.copy)}</button>`:""}</div>${a.prompt?`<pre>${esc(a.prompt)}</pre>`:""}<p><b>${esc(u.notice)}:</b> ${esc(a.note)}</p></div>`).join("");
+  }else if(s.type==="mcq"){
+    h+=ps(s.p)+s.items.map((it,i)=>qHtml(k+"-"+i,it)).join("");
+    if(s.quiz&&s.items.every((it,i)=>ans[k+"-"+i]!==undefined))h+=`<p class="score">${esc(fill(u.score,{h:s.items.filter((it,i)=>ans[k+"-"+i]===it.a).length,n:s.items.length}))}</p>`;
+  }else if(s.type==="wrap"){
+    h+=`<ul class="take">${s.take.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3 style="margin-top:24px">${esc(s.glossH)}</h3><dl>${s.gloss.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join("")}</dl><h3 style="margin-top:24px">${esc(s.discH)}</h3><ul class="take">${s.disc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="call"><p>${esc(s.nextUp)}</p></div>`;
   }
-  const n=ex.type==="pick"?1:ex.items.length;
-  $("ex").innerHTML=`<h3>${ex.h}</h3><p class="note" style="color:var(--ink)">${ex.task}</p>${body}<div class="btns" style="margin:0"><button class="btn main" id="check">${t.checkB}</button><button class="btn" id="again">${t.againB}</button></div><p class="result">${checked?t.res(score(ex),n):""}</p>`;
+  $("page").innerHTML=h;
 }
-function renderLesson(t){
-  const m=t.enc_[cur];
-  $("tabs").innerHTML=t.enc_.map((x,i)=>`<button data-m="${i}" aria-pressed="${i===cur}">${i+1}. ${x.s}</button>`).join("");
-  $("lesTitle").textContent=`${t.enc} ${cur+1}: ${m.n}`;
-  $("lesMeta").textContent=t.fmt;
-  $("lesGoal").textContent=m.goal;
-  $("lesIntro").textContent=m.intro;
-  $("lIdeas").textContent=t.lIdeas;$("lSteps").textContent=t.lSteps;$("lMiss").textContent=t.lMiss;$("lPrompts").textContent=t.lPrompts;
-  $("ideas").innerHTML=m.ideas.map((r,i)=>`<li><i>${i+1}</i><span>${r}</span></li>`).join("");
-  $("steps").innerHTML=m.steps.map(s=>`<li>${s}</li>`).join("");
-  $("case").innerHTML=`<b>${t.caseL}</b>${esc(m.case)}`;
-  $("tableWrap").innerHTML=m.table?`<h4>${m.tableH}</h4><div class="tbl"><table>${m.table.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`:"";
-  $("miss").innerHTML=m.miss.map(s=>`<li>${esc(s)}</li>`).join("");
-  $("prompts").innerHTML=m.prompts.map((p,i)=>`<div class="pr"><div class="ph"><span>${p.h}</span><button class="btn sm" data-c="${i}">${t.copy}</button></div><pre>${esc(p.t)}</pre></div>`).join("");
-  $("out").innerHTML=`<b>${t.outL}</b>${m.out}`;
-  $("prev").textContent="← "+t.prev;$("next").textContent=t.next+" →";
-  $("prev").disabled=cur===0;$("next").disabled=cur===N-1;
-  renderEx(t);
+function renderMod(t){
+  const u=t.ui,m=t.modules[mi],n=m.steps.length,last=cur===n-1,lastM=mi===t.modules.length-1;
+  $("back").textContent="← "+u.allModules;
+  $("mNum").textContent=`${u.level} · ${u.module} ${mi+1}`;$("mTitle").textContent=m.title;$("mMeta").textContent=m.meta;
+  $("fill").style.width=((cur+1)/n*100)+"%";
+  $("cnt").textContent=`${u.stop} ${cur+1} ${u.of} ${n}`;
+  const sn=seen(mi);
+  $("stops").innerHTML=m.steps.map((s,i)=>`<li><button class="${i===cur?"cur":sn.includes(i)?"done":""}" data-go="${i}"><i>${i+1}</i><span>${esc(s.s)}</span></button></li>`).join("");
+  $("prev").textContent="← "+u.prev;$("prev").disabled=cur===0;
+  $("next").textContent=(last?(lastM?u.toEnd:u.nextModule):u.next)+" →";
+  page(t);
 }
 function render(){
-  const t=T[lang];
+  const t=K[lang],u=t.ui;
   document.documentElement.lang={pt:"pt-BR",en:"en",es:"es"}[lang];
-  document.querySelectorAll("[data-k]").forEach(el=>{if(typeof t[el.dataset.k]==="string")el.textContent=t[el.dataset.k]});
-  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  renderTop(t);renderLesson(t);
+  document.title=mi===null?"Build with AI":t.modules[mi].title;
+  document.querySelectorAll(".lang button").forEach(b=>{b.hidden=!K[b.dataset.l];b.setAttribute("aria-pressed",b.dataset.l===lang)});
+  document.querySelectorAll("[data-u]").forEach(el=>{el.textContent=u[el.dataset.u]});
+  $("homeName").textContent="← "+u.home;
+  $("home").hidden=mi!==null;$("mod").hidden=mi===null;
+  if(mi===null)renderHome(t);else renderMod(t);
 }
-function go(i,scroll){if(i!==cur){cur=i;ans={};checked=false;}render();if(scroll)$("lesson").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
-function setHash(i){const h="#e"+(i+1);if(location.hash===h)go(i,true);else location.hash=h;}
-window.addEventListener("hashchange",()=>{const i=fromHash();if(i!==null)go(i,true);});
-document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;store.set("cci-lang",lang);render();});
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setHash(+b.dataset.m);});
-$("prev").addEventListener("click",()=>{if(cur>0)setHash(cur-1);});
-$("next").addEventListener("click",()=>{if(cur<N-1)setHash(cur+1);});
-$("ex").addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;const t=T[lang];
-  if(b.id==="check"){checked=true;renderEx(t);return}
-  if(b.id==="again"){checked=false;ans={};renderEx(t);return}
-  if(checked)return;
-  if(b.dataset.o!==undefined)ans[+b.dataset.i]=+b.dataset.o;
-  else if(b.dataset.p!==undefined)ans.pick=+b.dataset.p;
-  else if(b.dataset.s!==undefined){const i=+b.dataset.s;ans[i]=!ans[i];}
-  renderEx(t);
+function route(scroll){
+  const m=/^#s([1-8])$/.exec(location.hash);
+  if(m&&K[lang].modules[+m[1]-1]){
+    const i=+m[1]-1;
+    if(mi!==i){mi=i;const sn=seen(i),n=K[lang].modules[i].steps.length;cur=sn.length&&sn.length<n?Math.max(...sn):0;}
+    mark(mi,cur);render();window.scrollTo(0,0);
+  }else{
+    mi=null;render();
+    if(location.hash==="#project")$("project").scrollIntoView();else if(scroll)window.scrollTo(0,0);
+  }
+}
+function go(i){cur=i;mark(mi,cur);render();window.scrollTo(0,0);}
+window.addEventListener("hashchange",()=>route(true));
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;store.set("cci-lang",lang);store.set("kit-lang",lang);render();});
+$("back").addEventListener("click",e=>{e.preventDefault();if(location.hash)location.hash="";else route(true);});
+$("stops").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.go);});
+$("prev").addEventListener("click",()=>{if(cur>0)go(cur-1)});
+$("next").addEventListener("click",()=>{const t=K[lang],n=t.modules[mi].steps.length;if(cur<n-1)go(cur+1);else if(mi<t.modules.length-1)location.hash="#s"+(mi+2);else location.hash="";});
+$("page").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const t=K[lang],k=mi+"-"+cur;
+  if(b.dataset.poll!==undefined){ans["p"+k]=+b.dataset.poll;page(t);}
+  else if(b.dataset.q!==undefined){ans[b.dataset.q]=+b.dataset.j;page(t);}
+  else if(b.dataset.copy!==undefined){try{await navigator.clipboard.writeText(t.modules[mi].steps[cur].acts[+b.dataset.copy].prompt);b.textContent=t.ui.copied;setTimeout(()=>{b.textContent=t.ui.copy},1800)}catch(err){}}
 });
-$("prompts").addEventListener("click",async e=>{const b=e.target.closest("button[data-c]");if(!b)return;const t=T[lang];try{await navigator.clipboard.writeText(t.enc_[cur].prompts[+b.dataset.c].t);b.textContent=t.copied;setTimeout(()=>{b.textContent=t.copy},1800);}catch(err){}});
-const h0=fromHash();if(h0!==null)cur=h0;
-render();
-if(h0!==null)$("lesson").scrollIntoView();
+route(false);
 }
 </script>
 </body>

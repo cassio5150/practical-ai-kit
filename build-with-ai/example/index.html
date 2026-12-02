@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brilho Clean Quote</title>
 <style>
-/* Example app built in "Build with AI". Brilho Clean is a fictional business. */
+/* Example app built in "Build with AI", final version (sessions 6 to 8). Brilho Clean is a fictional business.
+   v1/index.html is the version from sessions 3 to 5. backend/Code.gs is the Google Apps Script that receives requests. */
 :root{color-scheme:light dark;--bg:light-dark(#f4fbfb,#0d1b1c);--card:light-dark(#ffffff,#152728);--ink:light-dark(#0c2a2b,#e6f4f3);--soft:light-dark(#4d6a6b,#9fbebd);--line:light-dark(#cfe4e3,#284445);--brand:light-dark(#0a6e6a,#4fd1c5);--brandInk:light-dark(#ffffff,#062423);--sun:#ffc93c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -43,6 +44,15 @@ td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 tr.disc td{color:var(--brand);font-weight:600}
 .cta{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:52px;border-radius:12px;border:0;background:var(--brand);color:var(--brandInk);font:inherit;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer}
 .copy{margin-top:8px;background:none;color:var(--brand);border:1.5px solid var(--brand)}
+.req{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;display:grid;gap:10px}
+.req label{font-weight:700;font-size:15px;display:grid;gap:4px}
+.req input{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+.req input:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.hp{position:absolute;left:-9999px}
+.status{font-size:15px;margin:0;min-height:1.4em}
+.status.err{color:light-dark(#b3261e,#ff8a80)}
+.demo{background:var(--bg);border:1.5px dashed var(--line);border-radius:10px;padding:12px;font-size:14px;overflow-wrap:anywhere}
+.demo b{display:block;margin-bottom:4px}
 footer{max-width:960px;margin:0 auto;padding:0 max(16px,5vw) 32px;font-size:13px;color:var(--soft)}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.res{position:static}}
 </style>
@@ -72,7 +82,16 @@ footer{max-width:960px;margin:0 auto;padding:0 max(16px,5vw) 32px;font-size:13px
     <div class="total" id="total"></div>
     <div class="hint" data-t="note"></div>
     <table id="lines"></table>
-    <a class="cta" id="wa" target="_blank" rel="noopener" data-t="wa"></a>
+    <form class="req" id="req" novalidate>
+      <label><span data-t="name"></span><input id="name" autocomplete="given-name" maxlength="40"></label>
+      <label><span data-t="contact"></span><input id="contact" autocomplete="off" maxlength="80"></label>
+      <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="hint" data-t="consent"></p>
+      <button class="cta" id="send" type="submit" data-t="send"></button>
+      <p class="status" id="status" role="status"></p>
+      <div class="demo" id="demo" hidden></div>
+    </form>
+    <a class="cta copy" id="wa" target="_blank" rel="noopener" data-t="wa"></a>
     <button class="cta copy" id="copy" type="button" data-t="copy"></button>
   </aside>
 </main>
@@ -83,19 +102,21 @@ footer{max-width:960px;margin:0 auto;padding:0 max(16px,5vw) 32px;font-size:13px
 const PRICES={type:{standard:90,deep:150,move:200},bed:25,bath:20,extras:{oven:35,fridge:30,windows:40,laundry:25},freq:{once:0,monthly:.05,biweekly:.10,weekly:.15}};
 const LIMITS={beds:[1,6],baths:[1,5]};
 const PHONE="14075550100";
+// Paste the web app URL of your Google Apps Script deployment here (session 6). Empty = demo mode: nothing is sent.
+const ENDPOINT="";
 const T={
 en:{h1:"Get your cleaning quote",sub:"Pick your options and see the price right away. Then send it to us on WhatsApp.",type:"Type of cleaning",beds:"Bedrooms",baths:"Bathrooms",extras:"Extras",freq:"How often",est:"Your estimate",note:"Final price confirmed after a quick chat.",
 types:{standard:"Standard",deep:"Deep",move:"Move-in / move-out"},extrasN:{oven:"Inside oven",fridge:"Inside fridge",windows:"Windows",laundry:"Laundry"},freqs:{once:"One time",monthly:"Monthly (5% off)",biweekly:"Every 2 weeks (10% off)",weekly:"Weekly (15% off)"},
 lineT:{standard:"Standard cleaning",deep:"Deep cleaning",move:"Move-in / move-out cleaning"},moveHint:"Move-in / move-out is a one-time service, so it has no frequency discount.",xbed:n=>`${n} extra bedroom${n>1?"s":""}`,xbath:n=>`${n} extra bathroom${n>1?"s":""}`,disc:"Discount",tot:"Total",wa:"Request on WhatsApp",copy:"Copy summary",copied:"Copied",
-msg:"Hi Brilho Clean! I'd like to book:",foot:"Brilho Clean is a fictional business, and this phone number is not real. Example app from the free course “Build with AI”. Nothing you enter is saved."},
+msg:"Hi Brilho Clean! I'd like to book:",name:"First name",contact:"Phone or email",consent:"We use your contact only to reply to this request.",send:"Send request",sending:"Sending…",sent:"Request received. We will reply within one business day.",errFill:"Please fill in your first name and a phone or email.",errSend:"We could not send your request. Please try WhatsApp.",demoH:"Demo mode: nothing was sent.",demoP:"With a backend connected, this row would be saved to the owner's spreadsheet:",foot:"Brilho Clean is a fictional business, and this phone number is not real. Example app from the free course “Build with AI”. In demo mode, nothing you enter is sent or saved."},
 es:{h1:"Calcula tu presupuesto de limpieza",sub:"Elige tus opciones y ve el precio al instante. Luego envíanoslo por WhatsApp.",type:"Tipo de limpieza",beds:"Habitaciones",baths:"Baños",extras:"Extras",freq:"Frecuencia",est:"Tu presupuesto",note:"El precio final se confirma en una conversación rápida.",
 types:{standard:"Estándar",deep:"Profunda",move:"Mudanza"},extrasN:{oven:"Horno por dentro",fridge:"Refrigerador por dentro",windows:"Ventanas",laundry:"Lavandería"},freqs:{once:"Una vez",monthly:"Mensual (5% menos)",biweekly:"Cada 2 semanas (10% menos)",weekly:"Semanal (15% menos)"},
 lineT:{standard:"Limpieza estándar",deep:"Limpieza profunda",move:"Limpieza de mudanza"},moveHint:"La limpieza de mudanza es un servicio único, por eso no tiene descuento por frecuencia.",xbed:n=>`${n} habitación${n>1?"es":""} adicional${n>1?"es":""}`,xbath:n=>`${n} baño${n>1?"s":""} adicional${n>1?"es":""}`,disc:"Descuento",tot:"Total",wa:"Pedir por WhatsApp",copy:"Copiar resumen",copied:"Copiado",
-msg:"¡Hola, Brilho Clean! Quiero reservar:",foot:"Brilho Clean es una empresa ficticia y este teléfono no es real. App de ejemplo del curso gratuito “Construye con IA”. No se guarda nada de lo que escribes."},
+msg:"¡Hola, Brilho Clean! Quiero reservar:",name:"Nombre",contact:"Teléfono o correo",consent:"Usamos tu contacto solo para responder a este pedido.",send:"Enviar pedido",sending:"Enviando…",sent:"Pedido recibido. Te respondemos en un día hábil.",errFill:"Escribe tu nombre y un teléfono o correo.",errSend:"No pudimos enviar tu pedido. Intenta por WhatsApp.",demoH:"Modo demostración: no se envió nada.",demoP:"Con un backend conectado, esta fila se guardaría en la hoja de cálculo de la dueña:",foot:"Brilho Clean es una empresa ficticia y este teléfono no es real. App de ejemplo del curso gratuito “Construye con IA”. En modo demostración, nada de lo que escribes se envía ni se guarda."},
 pt:{h1:"Faça seu orçamento de limpeza",sub:"Escolha as opções e veja o preço na hora. Depois envie para nós pelo WhatsApp.",type:"Tipo de limpeza",beds:"Quartos",baths:"Banheiros",extras:"Extras",freq:"Frequência",est:"Seu orçamento",note:"O preço final é confirmado numa conversa rápida.",
 types:{standard:"Padrão",deep:"Pesada",move:"Mudança"},extrasN:{oven:"Forno por dentro",fridge:"Geladeira por dentro",windows:"Janelas",laundry:"Lavanderia"},freqs:{once:"Uma vez",monthly:"Mensal (5% off)",biweekly:"Quinzenal (10% off)",weekly:"Semanal (15% off)"},
 lineT:{standard:"Limpeza padrão",deep:"Limpeza pesada",move:"Limpeza de mudança"},moveHint:"A limpeza de mudança é um serviço único, por isso não tem desconto de frequência.",xbed:n=>`${n} quarto${n>1?"s":""} extra${n>1?"s":""}`,xbath:n=>`${n} banheiro${n>1?"s":""} extra${n>1?"s":""}`,disc:"Desconto",tot:"Total",wa:"Pedir pelo WhatsApp",copy:"Copiar resumo",copied:"Copiado",
-msg:"Olá, Brilho Clean! Quero agendar:",foot:"A Brilho Clean é uma empresa fictícia e este telefone não é real. App de exemplo do curso gratuito “Construa com IA”. Nada do que você escolhe é guardado."}
+msg:"Olá, Brilho Clean! Quero agendar:",name:"Primeiro nome",contact:"Telefone ou e-mail",consent:"Usamos seu contato apenas para responder a este pedido.",send:"Enviar pedido",sending:"Enviando…",sent:"Pedido recebido. Respondemos em até um dia útil.",errFill:"Preencha seu primeiro nome e um telefone ou e-mail.",errSend:"Não conseguimos enviar seu pedido. Tente pelo WhatsApp.",demoH:"Modo demonstração: nada foi enviado.",demoP:"Com um backend conectado, esta linha seria salva na planilha da dona:",foot:"A Brilho Clean é uma empresa fictícia e este telefone não é real. App de exemplo do curso gratuito “Construa com IA”. No modo demonstração, nada do que você digita é enviado ou guardado."}
 };
 const $=id=>document.getElementById(id);
 let lang="en";try{const s=localStorage.getItem("brilho-lang");if(T[s])lang=s}catch(e){}
@@ -160,6 +181,32 @@ $("f").addEventListener("click",e=>{
 });
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("brilho-lang",lang)}catch(err){}renderForm();});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary(quote()));$("copy").textContent=T[lang].copied;setTimeout(()=>{$("copy").textContent=T[lang].copy},1800)}catch(e){}});
+$("req").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const t=T[lang],st2=$("status"),demo=$("demo");
+  const name=$("name").value.trim(),contact=$("contact").value.trim();
+  demo.hidden=true;st2.className="status";
+  if(!name||contact.length<5){st2.className="status err";st2.textContent=t.errFill;return}
+  if($("website").value)return; // honeypot: bots fill hidden fields
+  const q=quote();
+  const data={lang,type:st.type,beds:st.beds,baths:st.baths,extras:[...st.extras],freq:st.freq,name,contact,total:q.total};
+  if(!ENDPOINT){
+    st2.textContent=t.demoH;
+    demo.hidden=false;demo.replaceChildren();
+    const b=document.createElement("b");b.textContent=t.demoP;
+    const row=document.createElement("span");row.textContent=[new Date().toISOString().slice(0,10),data.lang,data.type,data.beds,data.baths,data.extras.join("+")||"-",data.freq,money(data.total),data.name,data.contact].join(" | ");
+    demo.append(b,row);return;
+  }
+  $("send").disabled=true;st2.textContent=t.sending;
+  try{
+    // text/plain keeps this a "simple" request, which Apps Script web apps accept from any site
+    const res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    const out=await res.json();
+    if(!out.ok)throw new Error("rejected");
+    st2.textContent=t.sent;$("req").reset();
+  }catch(err){st2.className="status err";st2.textContent=t.errSend}
+  $("send").disabled=false;
+});
 renderForm();
 }
 </script>
